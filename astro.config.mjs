@@ -5,7 +5,7 @@ import UnoCSS from 'unocss/astro';
 // (scripts/check-links.ts imports them from here).
 // For a custom domain later: change SITE and set BASE to '/'.
 export const SITE = 'https://3oa221.github.io';
-export const BASE = '/index-tff_v0.5';
+export const BASE = '/index-tff';
 
 export default defineConfig({
   site: SITE,
