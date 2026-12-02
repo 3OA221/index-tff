@@ -21,7 +21,6 @@
     "@unocss/astro": "66.13.0",
     "astro": "7.4.12",
     "lite-youtube-embed": "0.4.0",
-    "photoswipe": "5.4.4",
     "typescript": "6.0.3",
     "unocss": "66.13.0"
   },

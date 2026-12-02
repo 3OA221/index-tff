@@ -23,7 +23,7 @@ import Footer from '../components/shell/Footer.astro';
 import Logo from '../components/shell/Logo.astro';
 import Strip from '../components/shell/Strip.astro';
 import { getStripItems } from '../lib/projects';
-import { SITE_DESCRIPTION, SITE_TITLE } from '../config/site';
+import { SITE_DESCRIPTION, TAB_TITLE } from '../config/site';
 import { LANG_STORAGE_KEY, LANGS, ui, type Lang } from '../i18n/ui';
 import { absoluteUrl, localePath, withBase } from '../lib/paths';
 
@@ -45,7 +45,7 @@ interface Props {
   kind?: 'landing' | 'work' | 'other';
 }
 
-const { lang, title = SITE_TITLE, path, redirectSavedLang = false, kind = 'other' } = Astro.props;
+const { lang, title = TAB_TITLE, path, redirectSavedLang = false, kind = 'other' } = Astro.props;
 const stripItems = await getStripItems();
 const t = ui[lang];
 const enHome = localePath('en', '/');

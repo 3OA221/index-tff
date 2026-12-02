@@ -7,7 +7,7 @@ Rules and context for every session working on this repository. Sections 2, 3, 4
 - Astro static site, TypeScript strict, UnoCSS (`presetWind4`). No UI framework.
 - Repository `3OA221/index-tff`. Work directly on `main` (user decision, 17 Nov 2026). CI runs on pushes to `main` and on pull requests.
 - `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Site URL: `https://3oa221.github.io/index-tff/`. Every internal link and asset path goes through `withBase()` in `src/lib/paths.ts`.
-- Version label: `SITE_VERSION` in `src/config/site.ts`. Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`).
+- Version label: `SITE_VERSION` in `src/config/site.ts` (currently `v0.5`). Tab title of the landing pages: `TAB_TITLE` (lower case). Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`).
 - UnoCSS's Astro integration injects `uno.css` itself; do not import `virtual:uno.css` in layouts.
 - `vp check` settings (format and lint ignores) are in `vite.config.ts`; Astro does not read that file. `README.md` is excluded from formatting because the user maintains it.
 - `@types/node` is a dev dependency so `astro check` accepts the Node imports in `src/lib/build.ts`.
@@ -16,6 +16,7 @@ Rules and context for every session working on this repository. Sections 2, 3, 4
 - Routing: Czech pages in `src/pages/`, English in `src/pages/en/`; both render shared components in `src/components/pages/`. Links use `localePath(lang, path)` / `withBase()` from `src/lib/paths.ts`; never write the base path or `/en` by hand.
 - UI strings in `src/i18n/ui.ts`. The language switch stores `tff-lang`; only the Czech root page redirects to `/en/` when it is `en`.
 - Works section (Stage 3): markup in `src/components/works/`, styles in `src/styles/works.css` (global, because classes are toggled by script), behaviour in `src/scripts/works/` (`index.ts` filters and URL state, `combobox.ts`, `view.ts`, `preview.ts`). Search normalisation is shared: `src/lib/search.ts`. The `js` class on `<html>` is set inline in `Base.astro`.
+- Full-screen images: the custom lightbox from section 6.4 (`src/components/work/Lightbox.astro`, `src/scripts/lightbox.ts`), with the position bar and the open-in-new-tab button. PhotoSwipe was tried in Stage 8 and removed again.
 - Work page (Stage 4): `src/components/pages/WorkPage.astro` with `src/components/work/` (media, videos, description, lightbox), styles in `src/styles/work.css`, lightbox behaviour in `src/scripts/lightbox.ts` (native `<dialog>`; page scroll lock is CSS `html:has(.lightbox[open])`). Image layout rules in `placeImages()` (`src/lib/media.ts`). The 404 page shows "Projekt nebyl nalezen." under `/work/`.
 - Shell (Stage 5): `src/components/shell/` (Strip, Logo, Footer), `LangSwitch.astro` (with its white copy), styles in `src/styles/shell.css`, behaviour in `src/scripts/shell/` (`strip.ts`, `logo.ts`, `zoom.ts`, `switch-copy.ts`). The zoom state is one registered CSS number `--z` on `<html>` (class `is-zoom`, 0.9 s transition); colours, side column, gap, logo scale and grain are derived from it in `src/styles/global.css`. `Base.astro` takes `kind` (`landing`, `work`, `other`). Scripts in `src/scripts/` end with `export {};` so TypeScript treats them as modules.
 - Focus ring: ink by default (`:focus-visible` in `global.css`), light only in dark areas (footer, lightbox, logo). Never use `currentColor` for it: inverted elements would get a light ring on the light page.
@@ -139,7 +140,7 @@ The action detects the package manager from the lockfile. The user must set Sett
 2. Languages: Czech is the default at the site root (`/`, `/work/NN/`); English under `/en/` (`/en/`, `/en/work/NN/`). Use Astro's i18n routing with `prefixDefaultLocale: false`. Every page has `hreflang` alternates and the CZ/EN switch links to the same page in the other language. The saved language choice (localStorage `tff-lang`) is used on the root page: if it is `en`, go to `/en/`. No other automatic redirect.
 3. Project URLs: `/work/NN/` with NN the two-digit project id.
 4. Handles: show exactly what is in the data; nothing more is withheld or added.
-5. Version label in the footer: `v1.0-dev`, plus a build identifier generated at build time (`YYYYMMDD.HHMM.<short commit>`). One constant in one file.
+5. Version label in the footer: `v0.5` (set in `SITE_VERSION`), plus a build identifier generated at build time (`YYYYMMDD.HHMM.<short commit>`). One constant in one file.
 6. Package manager npm; Node 24.
 7. New features: none yet (section 11).
 
