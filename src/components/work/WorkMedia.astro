@@ -14,8 +14,8 @@ const t = ui[lang];
 const { grid, items } = placeImages(p.media.images);
 const hasImages = items.length > 0;
 const hasEmbeds = p.media.videoEmbed.length > 0;
-// A video without an ID yet and no images: the cover as a poster with an inactive play button.
-const showPoster = p.media.hasVideo && !hasEmbeds && !hasImages;
+// A video without an ID yet and no images: its animated preview plays on the page (no play button).
+const showPreview = p.media.hasVideo && !hasEmbeds && !hasImages && Boolean(p.media.preview);
 
 // Media column: about 55% of the main column from 1100px, full width below.
 const sizesFull = '(min-width: 1100px) 46vw, (min-width: 900px) 64vw, 100vw';
@@ -23,7 +23,7 @@ const sizesHalf = '(min-width: 1100px) 23vw, (min-width: 900px) 32vw, (min-width
 ---
 
 {
-  (hasImages || hasEmbeds || showPoster) && (
+  (hasImages || hasEmbeds || showPreview) && (
     <div class="media">
       {hasEmbeds && !hasImages && <WorkVideos lang={lang} project={p} />}
       {hasImages && (
@@ -56,17 +56,22 @@ const sizesHalf = '(min-width: 1100px) 23vw, (min-width: 900px) 32vw, (min-width
         </ul>
       )}
       {hasEmbeds && hasImages && <WorkVideos lang={lang} project={p} />}
-      {showPoster && (
-        <div class="media__poster">
-          <img
-            class="media__img"
-            src={imgPath(p.media.cover.src)}
-            width={p.media.cover.w}
-            height={p.media.cover.h}
-            alt=""
-            decoding="async"
-          />
-          <span class="media__play" aria-hidden="true" />
+      {showPreview && (
+        <div class="media__preview">
+          <picture>
+            <source
+              media="(prefers-reduced-motion: no-preference)"
+              srcset={imgPath(p.media.preview!)}
+              type="image/webp"
+            />
+            <img
+              src={imgPath(p.media.cover.src)}
+              width={p.media.cover.w}
+              height={p.media.cover.h}
+              alt=""
+              decoding="async"
+            />
+          </picture>
         </div>
       )}
     </div>

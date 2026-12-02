@@ -192,29 +192,12 @@
   border: 0;
 }
 
-.media__poster {
-  position: relative;
+.media__preview {
   background: var(--placeholder);
 }
-.media__play {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 4.25rem;
-  height: 3rem;
-  transform: translate(-50%, -50%);
-  border-radius: 27.5% / 37.5%; /* 18 of 48 */
-  background: var(--ink);
-}
-.media__play::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  transform: translate(-35%, -50%);
-  border-style: solid;
-  border-width: 0.6rem 0 0.6rem 1.05rem;
-  border-color: transparent transparent transparent #fff;
+.media__preview img {
+  width: 100%;
+  height: auto;
 }
 
 /* ---------- Lightbox ---------- */
