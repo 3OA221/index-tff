@@ -5,7 +5,7 @@ Rules and context for every session working on this repository. Sections 2, 3, 4
 ## Project notes
 
 - Astro static site, TypeScript strict, UnoCSS (`presetWind4`). No UI framework.
-- Repository `3OA221/index-tff`. Work directly on `main` (user decision, 17 Nov 2026).  CI runs on pushes to `main` and on pull requests.
+- Repository `3OA221/index-tff`. Work directly on `main` (user decision, 17 Nov 2026). CI runs on pushes to `main` and on pull requests.
 - `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Site URL: `https://3oa221.github.io/index-tff/`. Every internal link and asset path goes through `withBase()` in `src/lib/paths.ts`.
 - Version label: `SITE_VERSION` in `src/config/site.ts`. Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`).
 - UnoCSS's Astro integration injects `uno.css` itself; do not import `virtual:uno.css` in layouts.
