@@ -233,9 +233,11 @@ function addTrack(src: string): string {
 
 function addBook(src: string): string {
   const b = readYaml(join(src, 'book.yaml'));
-  if (typeof b.cover !== 'string')
-    fail('book.yaml: field "cover" (the cover image file) is missing');
-  sizeCheck(src, [b.cover]);
+  const cover =
+    typeof b.cover === 'string'
+      ? b.cover
+      : fail('book.yaml: field "cover" (the cover image file) is missing');
+  sizeCheck(src, [cover]);
   const slug = basename(resolve(src))
     .normalize('NFD')
     .replace(/[̀-ͯ]/g, '')
@@ -249,7 +251,7 @@ function addBook(src: string): string {
   mkdirSync(dest);
   try {
     copyFileSync(join(src, 'book.yaml'), join(dest, 'book.yaml'));
-    copyFileSync(join(src, b.cover), join(dest, b.cover));
+    copyFileSync(join(src, cover), join(dest, cover));
     const out = check();
     return `## New book: books/${slug}/\n- ${JSON.stringify(b.title)}\n\n\`\`\`text\n${out.trim()}\n\`\`\``;
   } catch (e) {
