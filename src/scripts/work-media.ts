@@ -12,6 +12,7 @@ export function initWorkMedia(root: ParentNode): void {
       f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
       f.title = b.getAttribute('aria-label') ?? '';
       b.replaceWith(f);
+      f.focus(); // keyboard users stay on the video; YouTube draws its own focus inside
     }),
   );
   const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox]');

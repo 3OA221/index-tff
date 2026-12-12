@@ -202,11 +202,6 @@
   aspect-ratio: 16 / 9;
   background: var(--placeholder);
 }
-/* The iframe does not match :focus in the page; its box does match :focus-within. */
-.media__video:focus-within {
-  outline: 2px solid var(--ink);
-  outline-offset: 3px;
-}
 .media__video iframe {
   position: absolute;
   inset: 0;
