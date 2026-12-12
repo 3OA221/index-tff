@@ -9,6 +9,7 @@ export interface Book {
   year: number;
   price: number | null;
   soldOut: boolean;
+  flat: boolean;
   isbn: string;
   pages: number;
   desc: string;
@@ -65,8 +66,8 @@ export function createBooks(env: Env) {
   const { view, scene, card, signal, reduce, books, t } = env;
   const on = (el: HTMLElement, type: string, fn: (e: PointerEvent & MouseEvent) => void) =>
     el.addEventListener(type, fn as EventListener, { signal });
-  const cover = (b: Book) =>
-    `<span class="cv"><img src="${esc(b.cover)}" alt="" draggable="false"></span>`;
+  const cover = (b: Book, cls = '') =>
+    `<span class="cv${cls}"><img src="${esc(b.cover)}" alt="" draggable="false"></span>`;
   const tilt = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
   let open = -1;
   let opener: HTMLElement | null = null;
@@ -151,7 +152,7 @@ export function createBooks(env: Env) {
       : link('artmap.cz', b.artmap) + link('E-mail', `mailto:${env.email}`);
     return (
       `<div class="bk__veil" data-bkclose></div><div class="bk__card" role="dialog" aria-modal="true" aria-label="${esc(b.title)}"><button type="button" class="bk__x" data-bkclose aria-label="${esc(t.close!)}">${X_ICON}</button>` +
-      `<div class="bk__cover" style="aspect-ratio:${b.w} / ${b.h};--edge:${esc(b.edge)}"><span class="b3d b3d--card">${FACES(cover(b))}</span></div>` +
+      `<div class="bk__cover" style="aspect-ratio:${b.w} / ${b.h};--edge:${esc(b.edge)}">${cover(b, b.flat ? ' cv--flat' : '')}</div>` +
       `<div class="bk__info"><div class="bk__top"><p class="bk__kicker">${n + 1}/${books.length}</p><div class="bk__nav"><button type="button" data-bkstep="-1" aria-label="${esc(t.bkPrev!)}">←</button><button type="button" data-bkstep="1" aria-label="${esc(t.bkNext!)}">→</button></div></div>` +
       `<h2 class="bk__title">${esc(b.title)}</h2><p class="bk__auth">${esc(b.authors)}</p>` +
       `<dl class="bk__meta">${meta}</dl><p class="bk__desc">${esc(b.desc)}</p>` +

@@ -29,6 +29,7 @@ const books = bookEntries
     year: b.year,
     price: b.price ?? null,
     soldOut: !!b.soldOut,
+    flat: !!b.flatCover,
     isbn: b.isbn,
     pages: b.pages,
     desc: b.description[lang],

@@ -69,6 +69,8 @@ const books = defineCollection({
         year: z.number().int(),
         price: z.number().positive().optional(),
         soldOut: z.literal(true).optional(),
+        // The cover picture is a flat scan with no photographed edge: the book card adds a soft one.
+        flatCover: z.literal(true).optional(),
         isbn: z.string().min(1),
         pages: z.number().int().positive(),
         description: localized,
