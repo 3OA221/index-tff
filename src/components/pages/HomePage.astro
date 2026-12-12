@@ -8,7 +8,7 @@ import WorkArticle from '../work/WorkArticle.astro';
 import { studyLabel, ui, type Lang } from '../../i18n/ui';
 import { THUMB_WIDTH } from '../../lib/media';
 import { localePath, workPath } from '../../lib/paths';
-import { getMediums, getProjects } from '../../lib/projects';
+import { getMediums, getProjects, type Project } from '../../lib/projects';
 
 interface Props {
   lang: Lang;
@@ -17,18 +17,27 @@ const { lang } = Astro.props;
 const t = ui[lang];
 const [projects, mediums] = await Promise.all([getProjects(), getMediums()]);
 
+type Img = Project['cover'];
+// The same transform as the work page thumbnails (WorkMedia.astro), so Astro writes each file once.
+const thumb = async (img: Img) =>
+  img.width > THUMB_WIDTH ? (await getImage({ src: img, width: THUMB_WIDTH, format: 'webp' })).src : img.src;
 const works = await Promise.all(
   projects.map(async (p) => ({
     id: p.id,
+    w: p.cover.width,
+    h: p.cover.height,
+    // Strips: the cover first, then the other pictures (thumbnail, width / height).
+    pics: await Promise.all(
+      [p.cover, ...p.images.map((i) => i.file).filter((f) => f.src !== p.cover.src)].map(
+        async (f) => [await thumb(f), +(f.width / f.height).toFixed(3)] as const,
+      ),
+    ),
     title: p.title[lang],
     authors: p.authors,
     year: p.year,
     study: p.study,
     mediums: p.mediums,
-    thumb:
-      p.cover.width > THUMB_WIDTH
-        ? (await getImage({ src: p.cover, width: THUMB_WIDTH, format: 'webp' })).src
-        : p.cover.src,
+    thumb: await thumb(p.cover),
     big: p.cover.src,
     preview: p.preview?.src ?? null,
   })),
@@ -61,8 +70,8 @@ const views = [
   ['index', t.vIndex],
   ['books', t.vBooks],
 ] as const;
-// shortcut: the room, the index and the books come in Stages 4 and 5; until then their buttons are disabled.
-const built = new Set(['cube']);
+// shortcut: the books come in Stage 5; until then their button is disabled.
+const built = new Set(['cube', 'room', 'index']);
 const words = [
   ['text', 'text'],
   ['forma', 'forma'],
@@ -105,9 +114,18 @@ const grid = (n: number) => {
     </div>
 
     <section class="view view--cube" data-v="cube" aria-label={t.vCube} hidden>
+      <div class="strips" data-strips-rows></div>
       <div class="drag" tabindex="0" role="application" aria-label={t.vCube} data-drag>
         <div class="cube" data-cube></div>
       </div>
+    </section>
+
+    <section class="view view--room" data-v="room" aria-label={t.vRoom} hidden>
+      <div class="fscene" data-fscene><div class="field" data-field></div></div>
+    </section>
+
+    <section class="view view--index" data-v="index" aria-label={t.vIndex} hidden>
+      <p class="run" data-run></p>
     </section>
 
     <section class="view view--work" data-v="work" hidden></section>
@@ -125,6 +143,15 @@ const grid = (n: number) => {
         }
       </div>
       <div class="seg seg--icons" role="group" aria-label={t.fit} data-fits>
+        <button type="button" data-strips aria-pressed="false" aria-label={t.stripsT} title={t.stripsT}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+            ><g fill="currentColor"
+              ><rect x="1" y="5" width="7" height="6"></rect><rect x="10" y="5" width="13" height="6"
+              ></rect><rect x="1" y="13" width="13" height="6"></rect><rect x="16" y="13" width="7" height="6"
+              ></rect></g
+            ></svg
+          >
+        </button>
         <button type="button" data-fit="crop" aria-pressed="false" aria-label={t.crop} title={t.crop}>
           <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
             ><rect x="3" y="3" width="18" height="18" fill="currentColor"></rect></svg

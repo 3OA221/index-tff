@@ -4,6 +4,7 @@
  * sway, hidden faces refilled, every work at most once among the faces in view, and the burst when
  * a work opens.
  */
+import { shuffle } from './arrange';
 import { matrix, mv, qa, qm, qn, slerp, type Mat, type Quat, type Vec } from './quat';
 
 export interface CubeEnv {
@@ -21,6 +22,12 @@ export interface CubeEnv {
   unhover: () => void;
   pin: (id: string) => void;
   announce: (id: string) => void;
+  /** The image strips behind the cube: pointer events reach them through the cube layer. */
+  under: {
+    hover: (x: number, y: number) => boolean;
+    kick: (dx: number, dt: number) => void;
+    click: (x: number, y: number) => boolean;
+  };
 }
 
 interface Face {
@@ -48,13 +55,6 @@ const clamp = (v: number, a: number, b: number) => Math.max(a, Math.min(b, v));
 const esc = (s: string) =>
   s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
 const easeOut = (k: number) => 1 - (1 - k) ** 3;
-export function shuffle<T>(a: T[]): T[] {
-  for (let i = a.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [a[i], a[j]] = [a[j]!, a[i]!];
-  }
-  return a;
-}
 
 export function createCube(env: CubeEnv) {
   const { signal, reduce } = env;
@@ -297,8 +297,10 @@ export function createCube(env: CubeEnv) {
       press.moved = true;
       drag.classList.add('is-drag');
       env.unhover();
+      env.under.hover(-1, -1);
       const dx = e.clientX - press.lx;
       const dy = e.clientY - press.ly;
+      env.under.kick(dx, Math.max(8, e.timeStamp - press.at));
       if (dx || dy) q = qn(qm(qa(-dy, dx, 0, Math.hypot(dx, dy) * 0.42), q));
       paint();
       press.vx = dx;
@@ -308,7 +310,12 @@ export function createCube(env: CubeEnv) {
       press.at = e.timeStamp;
     } else if (e.pointerType === 'mouse') {
       const tile = (e.target as Element).closest<HTMLElement>('[data-id]');
-      if (!tile) return env.unhover();
+      if (!tile) {
+        env.unhover();
+        env.under.hover(cubeEl.contains(e.target as Node) ? -1 : e.clientX, e.clientY);
+        return;
+      }
+      env.under.hover(-1, -1);
       env.hover(tile.dataset.id!, e.clientX, e.clientY, () => {
         tile.classList.add('is-hot');
         cubeEl.classList.add('is-hover');
@@ -331,14 +338,21 @@ export function createCube(env: CubeEnv) {
       }
       return;
     }
-    if (!p.moved) return env.unhover();
+    if (!p.moved) {
+      env.unhover();
+      if (e.type === 'pointerup' && !cubeEl.contains(e.target as Node))
+        env.under.click(e.clientX, e.clientY);
+      return;
+    }
     if (e.timeStamp - p.at < 80) coast(p.vx, p.vy);
     else announce();
   }
   drag.addEventListener('pointerup', release);
   drag.addEventListener('pointercancel', release);
   drag.addEventListener('pointerleave', () => {
-    if (!press) env.unhover();
+    if (press) return;
+    env.unhover();
+    env.under.hover(-1, -1);
   });
   drag.addEventListener('keydown', (e) => {
     const k = (
@@ -424,7 +438,43 @@ export function createCube(env: CubeEnv) {
       .forEach((el) => el.getAnimations().forEach((a) => a.cancel()));
   }
 
+  /** Turn the cube so that a work faces the viewer (from a strip click); its tile pulses. */
+  function faceQuat(n: Vec): Quat {
+    const d = n[2];
+    if (d > 0.9999) return [1, 0, 0, 0];
+    if (d < -0.9999) return qa(0, 1, 0, 180);
+    return qa(n[1], -n[0], 0, (Math.acos(d) * 180) / Math.PI);
+  }
+  function focus(id: string): void {
+    env.unhover();
+    stopMoving();
+    let face = faces.find((f) => f.vis && f.ids.includes(id));
+    if (!face) {
+      face = front();
+      faces.forEach((f) => {
+        if (f !== face && f.vis && f.ids.includes(id)) {
+          f.ids = f.ids.map((x) => (x === id ? null : x));
+          renderFace(f);
+        }
+      });
+      face.ids[Math.floor(Math.random() * face.ids.length)] = id;
+      renderFace(face);
+    }
+    turnTo(qn(qm(qa(1, 0, 0, -9), qm(qa(0, 1, 0, -13), faceQuat(face.n)))));
+    const f = face;
+    setTimeout(
+      () => {
+        const tile = f.sheet.querySelector<HTMLElement>(`.tile[data-id="${id}"]`);
+        if (!tile) return;
+        tile.classList.add('is-focus');
+        setTimeout(() => tile.classList.remove('is-focus'), 2200);
+      },
+      reduce.matches ? 0 : 480,
+    );
+  }
+
   return {
+    focus,
     fillAll,
     paint,
     burst,

@@ -199,6 +199,7 @@ body.strip-off .evt {
   min-height: 640px;
   overflow: hidden;
 }
+body[data-view='index'] .stage,
 body[data-view='work'] .stage {
   height: auto;
   overflow: visible;
@@ -1096,5 +1097,287 @@ a.pl__sp:hover {
   .pl.is-playing .pl__row.is-on .eq u {
     animation: none;
     transform: scaleY(0.7);
+  }
+}
+
+/* ---------- Room and index: the words in one row at the bottom (fixed to the window in the index) ---------- */
+body[data-view='index'] .words,
+body[data-view='room'] .words {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: clamp(40px, 7vw, 110px);
+  padding-bottom: 26px;
+  height: 132px;
+  inset: auto 0 0 0;
+}
+body[data-view='index'] .words {
+  position: fixed;
+  bottom: var(--lift, 0px);
+}
+body[data-view='index'] .word,
+body[data-view='room'] .word {
+  position: relative;
+}
+body[data-view='index'] .words::before,
+body[data-view='room'] .words::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 132px;
+  background: linear-gradient(to top, var(--surface) 60%, rgba(220, 220, 220, 0));
+  z-index: -1;
+}
+body[data-view='index'] .word__big,
+body[data-view='room'] .word__big {
+  font-size: clamp(32px, 3.6vw, 52px) !important;
+}
+body[data-view='index'] .status {
+  position: fixed;
+  bottom: calc(92px + var(--lift, 0px));
+}
+
+/* ---------- Index: all titles as one running text ---------- */
+.view--index {
+  position: relative;
+  padding: 112px var(--m) 190px;
+  min-height: calc(100vh - var(--strip-h));
+}
+.run {
+  font: 400 clamp(30px, 3.1vw, 46px) / 1.34 var(--f-text);
+}
+.run__t {
+  font: inherit;
+  text-align: left;
+  padding: 0 0.08em;
+  margin: 0 -0.08em;
+}
+.run__t:hover,
+.run__t:focus-visible,
+.run__t.is-hot {
+  background: var(--ink);
+  color: var(--surface);
+  outline: 0;
+}
+.run sup {
+  white-space: nowrap;
+  font: 400 13px/1 var(--f-ui);
+  vertical-align: top;
+  position: relative;
+  top: 0.2em;
+  margin-left: 0.3em;
+  color: var(--muted);
+}
+.run__plus {
+  margin: 0 0.55em;
+  font-size: 0.8em;
+  color: var(--ink);
+}
+
+/* ---------- Room: slabs in a shallow space, all in one plane so every one can be clicked ---------- */
+.fscene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+.field {
+  position: absolute;
+  inset: 0;
+}
+.slab {
+  position: absolute;
+  padding: 0;
+  overflow: hidden;
+  background: var(--paper);
+  cursor: pointer;
+  z-index: 1;
+  transform: translate(calc(var(--mx, 0px) * var(--k, 1)), calc(var(--my, 0px) * var(--k, 1)))
+    scale(var(--sc, 1));
+  transition:
+    left 0.85s cubic-bezier(0.6, -0.25, 0.25, 1.2),
+    top 0.85s cubic-bezier(0.6, -0.25, 0.25, 1.2),
+    width 0.85s cubic-bezier(0.6, -0.25, 0.25, 1.2),
+    height 0.85s cubic-bezier(0.6, -0.25, 0.25, 1.2),
+    transform 0.6s ease-out,
+    opacity 0.3s;
+  animation: drift var(--dur, 9s) ease-in-out var(--dl, 0s) infinite;
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.18);
+}
+.slab img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+  transition: transform 0.5s cubic-bezier(0.3, 0.1, 0.1, 1);
+}
+.slab:hover,
+.slab:focus-visible,
+.slab.is-hot {
+  animation-play-state: paused;
+  z-index: 300 !important;
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.3);
+}
+.slab:hover img,
+.slab.is-hot img {
+  transform: scale(1.06);
+}
+.field.is-hover .slab:not(.is-hot):not(:hover) {
+  opacity: 0.45;
+}
+@keyframes drift {
+  50% {
+    translate: 0 var(--amp, 8px);
+  }
+}
+
+/* ---------- Index pop-up: the picture keeps its own shape (size set in script), card attached below ---------- */
+.pop--img {
+  width: max-content;
+  max-width: min(390px, calc(100vw - 24px));
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.pop__img {
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.34);
+  overflow: hidden;
+}
+.pop__img img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: contain;
+  display: block;
+}
+.pop__card {
+  width: min(285px, 100%);
+  margin-left: auto;
+  background: var(--paper);
+  padding: 0 14px;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.pop__card .prow {
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+  padding: 8px 0;
+  font-size: 13px;
+}
+.pop__card .prow b {
+  font-size: 14px;
+}
+.pop__card .prow .w-t {
+  font-size: 15px;
+}
+.pop__card .ptitle {
+  font-size: 17px;
+}
+
+/* ---------- Image strips behind the cube ---------- */
+.strips {
+  --sx: clamp(210px, 16vw, 320px);
+  position: absolute;
+  left: var(--sx);
+  right: var(--sx);
+  top: calc(50% - 24px);
+  transform: translateY(-50%);
+  display: flex;
+  flex-direction: column;
+  gap: var(--gap, 18px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+  mask-image: linear-gradient(90deg, transparent, #000 14%, #000 86%, transparent);
+}
+.strips.is-on {
+  opacity: 1;
+}
+.strips.is-dim {
+  opacity: 0.22;
+}
+.strips__row {
+  overflow: hidden;
+  height: var(--rh, 110px);
+}
+.strips__track {
+  display: flex;
+  width: max-content;
+  height: 100%;
+  will-change: transform;
+}
+.strips__set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: var(--gap, 18px);
+  padding-right: var(--gap, 18px);
+}
+.strips__img {
+  flex: 0 0 auto;
+  height: 100%;
+  pointer-events: auto;
+  cursor: pointer;
+  background: var(--paper);
+  outline: 0 solid var(--ink);
+  transition: outline-width 0.12s;
+}
+.strips__img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  pointer-events: none;
+}
+.strips__img:hover,
+.strips__img.is-hot {
+  outline-width: 3px;
+}
+body.opening .strips {
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+.tile.is-focus {
+  animation: focus-pulse 2.2s ease-out;
+}
+@keyframes focus-pulse {
+  0%,
+  35% {
+    outline: 4px solid var(--ink);
+    outline-offset: -4px;
+  }
+  100% {
+    outline: 4px solid transparent;
+    outline-offset: -4px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .slab {
+    transition: none;
+    animation: none;
+  }
+  .strips {
+    transition: none;
+  }
+}
+/* Narrower windows: the bottom row of words rises above the player and the language switch. */
+@media (max-width: 1099px) {
+  body[data-view='index'] .status {
+    bottom: calc(150px + var(--lift, 0px));
+  }
+  body[data-view='index'] .words,
+  body[data-view='room'] .words {
+    padding-bottom: 92px;
+    height: 198px;
+  }
+  body[data-view='index'] .words::before,
+  body[data-view='room'] .words::before {
+    height: 198px;
+  }
+  .view--index {
+    padding-bottom: 260px;
   }
 }
