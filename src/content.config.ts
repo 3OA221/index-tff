@@ -33,7 +33,12 @@ const works = defineCollection({
         descriptionLang: z.enum(['cs', 'sk']),
         socials: z.array(z.object({ label: z.string().min(1), url: z.url() }).strict()),
         links: z.array(z.object({ label: localized, url: z.url() }).strict()),
-        images: z.array(z.object({ file: image(), alt: localized }).strict()),
+        // Alt texts may be empty (7.6: a missing alt text is a warning, shown by validate-data.ts).
+        images: z.array(
+          z
+            .object({ file: image(), alt: z.object({ cs: z.string(), en: z.string() }).strict() })
+            .strict(),
+        ),
         cover: image().optional(),
         preview: image().optional(),
         hasVideo: z.boolean(),
@@ -52,7 +57,7 @@ const mediums = defineCollection({
 
 const books = defineCollection({
   loader: glob({
-    pattern: '*/book.yaml',
+    pattern: '[!_]*/book.yaml', // not _template
     base: './books',
     generateId: ({ entry }) => entry.split('/')[0]!,
   }),

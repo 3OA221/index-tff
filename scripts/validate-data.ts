@@ -125,7 +125,7 @@ for (const id of workIds) {
 }
 
 // Books
-const bookIds = dirs(join(root, 'books'));
+const bookIds = dirs(join(root, 'books')).filter((d) => !d.startsWith('_')); // _template is not a book
 for (const id of bookIds) {
   const where = `books/${id}/book.yaml`;
   const b = readYaml(join(root, 'books', id, 'book.yaml'), where) as Data | undefined;

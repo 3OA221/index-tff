@@ -10,7 +10,10 @@
     "check": "astro check",
     "lint": "vp check",
     "validate": "node scripts/validate-data.ts",
-    "check:links": "node scripts/check-links.ts"
+    "check:links": "node scripts/check-links.ts",
+    "add-work": "node scripts/add-content.ts work",
+    "add-track": "node scripts/add-content.ts track",
+    "add-book": "node scripts/add-content.ts book"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -26,6 +29,8 @@
   },
   "devDependencies": {
     "@types/node": "24.19.2",
+    "mammoth": "1.13.1",
+    "unpdf": "3.0.0",
     "vite-plus": "1.7.0"
   },
   "engines": {

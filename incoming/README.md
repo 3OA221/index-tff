@@ -1,1 +1,1 @@
-Drop folder for new works: one folder per work (see README, "Adding a work").
+Drop folder for new works, tracks and books: one folder each (see README, "Adding a work").

@@ -1,0 +1,134 @@
+# Issue form: the same fields as portfolio/_template/work.yaml.
+name: Add a work
+description: Propose a new work for the site (the same fields as portfolio/_template/work.yaml).
+title: 'Add a work: '
+labels:
+  - add-work
+body:
+  - type: markdown
+    attributes:
+      value: Fill in the details and attach the images and the description below. Someone from the atelier turns this into a pull request (see README, "Adding a work"). Nothing is published until it is merged.
+  - type: input
+    id: title
+    attributes:
+      label: Title
+      description: The original title, exactly as the author writes it. It is never translated.
+    validations:
+      required: true
+  - type: textarea
+    id: authors
+    attributes:
+      label: Authors
+      description: One per line, as they want to be named.
+    validations:
+      required: true
+  - type: textarea
+    id: collaborators
+    attributes:
+      label: Collaborators and credits
+      description: Optional. One per line; a role in brackets, e.g. "Jméno Příjmení (kamera / camera)".
+    validations:
+      required: false
+  - type: input
+    id: year
+    attributes:
+      label: Year
+      description: The year the work was made, e.g. 2026.
+    validations:
+      required: true
+  - type: dropdown
+    id: study
+    attributes:
+      label: Year of study
+      options:
+        - '1'
+        - '2'
+        - '3'
+        - '4'
+    validations:
+      required: true
+  - type: checkboxes
+    id: mediums
+    attributes:
+      label: Mediums
+      description: One or more (portfolio/mediums.yaml).
+      options:
+        - label: 'interactive: Interaktivní / Interactive'
+        - label: 'motion: Pohyblivý obraz / Moving image'
+        - label: 'video-essay: Videoesej / Video essay'
+        - label: 'glitch: Glitch / Glitch'
+        - label: 'sound: Zvuk / Sound'
+        - label: 'publication: Publikace / Publication'
+        - label: 'zine: Zin / Zine'
+        - label: 'poster: Plakát / Poster'
+        - label: 'graphics: Grafika a tisk / Graphics and print'
+        - label: 'photography: Fotografie / Photography'
+        - label: 'object: Objekt / Object'
+        - label: 'textile: Textil / Textile'
+        - label: 'installation: Instalace / Installation'
+        - label: 'web: Web / Web'
+  - type: input
+    id: format
+    attributes:
+      label: Format
+      description: What the work is, in Czech and in English, e.g. "Fotografie, 10 snímků / Photography, 10 images".
+    validations:
+      required: true
+  - type: input
+    id: duration
+    attributes:
+      label: Duration
+      description: Optional, for a video or sound work, e.g. "4:20".
+    validations:
+      required: false
+  - type: dropdown
+    id: descriptionLang
+    attributes:
+      label: Language of the description
+      options:
+        - cs
+        - sk
+    validations:
+      required: true
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: The author's own text, unchanged. Or attach it as .txt, .md, .docx, or a .pdf with selectable text (scans are refused).
+    validations:
+      required: true
+  - type: textarea
+    id: description_en
+    attributes:
+      label: English translation
+      description: Optional. It is shown as a draft.
+    validations:
+      required: false
+  - type: textarea
+    id: images
+    attributes:
+      label: Images
+      description: Drag the images here (JPG, PNG or WebP, under 25 MB each; export HEIC photos as JPG). The order here is the order on the site. Optionally one line per image saying what it shows.
+    validations:
+      required: true
+  - type: textarea
+    id: videos
+    attributes:
+      label: YouTube videos
+      description: Optional. One link per line.
+    validations:
+      required: false
+  - type: textarea
+    id: links
+    attributes:
+      label: Links and handles
+      description: Optional. One per line, exactly as the author writes them, e.g. "@handle https://www.instagram.com/handle/".
+    validations:
+      required: false
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: Consent
+      options:
+        - label: The author agreed to publish this work on the site.
+          required: true

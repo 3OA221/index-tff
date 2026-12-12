@@ -1,0 +1,20 @@
+# Template for a new book. Put this file with the cover image into a folder named after
+# the book (for example incoming/nazev-knihy/), then: npm run add-book -- incoming/nazev-knihy
+
+title:
+  cs: "Název knihy"
+  en: "Book title"
+authors: "Jméno Příjmení"
+year: 2026
+price: 300            # in CZK; for a sold-out book remove "price" and write: soldOut: true
+isbn: "978-80-0000-000-0"
+pages: 200
+description:
+  cs: "Popis knihy."
+  en: "Description of the book (draft translation)."
+credits:              # name is text, or { cs: ..., en: ... } when it differs by language
+  - role: { cs: "Překlad", en: "Translation" }
+    name: "Jméno Příjmení"
+artmap: https://knihy.artmap.cz/nazev-knihy/
+cover: cover.webp     # the cover image in the same folder
+edge: "#777777"       # spine colour (the colour of the cover)

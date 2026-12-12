@@ -1,0 +1,9 @@
+# Template for a new track. Put this file with the audio file (MP3, about 128 kbps) into a
+# folder (for example incoming/nazev-skladby/), then: npm run add-track -- incoming/nazev-skladby
+# The track is added at the end of music/playlist.yaml; its length is read from the file
+# (or give "duration" in seconds if that fails).
+
+title: "Název skladby"     # text, or { cs: ..., en: ... }
+artist: "Jméno"
+soundcloud: https://soundcloud.com/   # or spotify: https://open.spotify.com/... (one link: it decides the icon)
+consent: false             # set to true only when the musician agreed
