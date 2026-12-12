@@ -1,5 +1,5 @@
 /** Version label shown in the footer. The one place to change it. */
-export const SITE_VERSION = 'v0.5';
+export const SITE_VERSION = 'v0.6-dev';
 
 /** Landing page tab title, the same in both languages. */
 export const SITE_TITLE = 'TEXT FORMA FUNKCE';

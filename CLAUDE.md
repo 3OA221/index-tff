@@ -1,175 +1,157 @@
 # CLAUDE.md
 
-Rules and context for every session working on this repository. Sections 2, 3, 4, 5 and 10 below are copied from the rebuild specification; the full specification (functional spec, visual values, UI text, content) is not in the repository: ask the user for the file `opus-rebuild-prompt.md` if a stage needs it.
+Rules and context for every session working on this repository (v0.6). Sections 2, 3, 4, 6, 7 and 11 below are copied from the v0.6 build specification (`tff-v0.6-build-prompt.md`). The functional specification (section 8), visual values (9), UI text (10) and the prototype (`tff-v0.6-prototype.zip`, `tff-v0.6-screenshots.zip`) are not in the repository: ask the user for them if a stage needs them. The prototype is also the private Claude artifact `b526f1bb-e788-4de9-bcc8-22277ca52334` ("web v0.6").
 
 ## Project notes
 
+Keep this list current at the end of every stage (where things live).
+
+- Status: Stage 1 done (v0.5 frozen in branch `v0.5` at 88ba4c2; `SITE_VERSION` `v0.6-dev`; empty content folders). The live interface is still v0.5 until Stage 2/3 replace it.
 - Astro static site, TypeScript strict, UnoCSS (`presetWind4`). No UI framework.
-- Repository `3OA221/index-tff`. Work directly on `main` (user decision, 17 Nov 2026). CI runs on pushes to `main` and on pull requests.
-- `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Site URL: `https://3oa221.github.io/index-tff/`. Every internal link and asset path goes through `withBase()` in `src/lib/paths.ts`.
-- Version label: `SITE_VERSION` in `src/config/site.ts` (currently `v0.5`). Tab title of the landing pages: `TAB_TITLE` (lower case). Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`).
+- `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Every internal link and asset path goes through `withBase()` / `localePath()` in `src/lib/paths.ts`; never write the base path or `/en` by hand.
+- Version label: `SITE_VERSION` in `src/config/site.ts`. Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`). Footer string `draftVersion` in `src/i18n/ui.ts`.
 - UnoCSS's Astro integration injects `uno.css` itself; do not import `virtual:uno.css` in layouts.
-- `vp check` settings (format and lint ignores) are in `vite.config.ts`; Astro does not read that file. `README.md` is excluded from formatting because the user maintains it.
+- `vp check` settings (format and lint ignores) are in `vite.config.ts`; Astro does not read that file. `README.md` is excluded from formatting (the user's document).
 - `@types/node` is a dev dependency so `astro check` accepts the Node imports in `src/lib/build.ts`.
-- Data: `src/content/projects/NN.json`, `src/content/facets.json`, `src/content/strip.json`, written by `node scripts/import-spec-data.ts <spec.md>` (never by hand; excluded from formatting). Schemas in `src/content.config.ts`. Access through `src/lib/projects.ts` (`getProjects()` returns site order).
-- `npm run build` = `scripts/validate-data.ts` (ids, count 19, mediums, image files) + `astro build` + `scripts/check-links.ts` (internal links, fragments, 38 project pages). Any failure fails the build and CI.
-- Routing: Czech pages in `src/pages/`, English in `src/pages/en/`; both render shared components in `src/components/pages/`. Links use `localePath(lang, path)` / `withBase()` from `src/lib/paths.ts`; never write the base path or `/en` by hand.
-- UI strings in `src/i18n/ui.ts`. The language switch stores `tff-lang`; only the Czech root page redirects to `/en/` when it is `en`.
-- Works section (Stage 3): markup in `src/components/works/`, styles in `src/styles/works.css` (global, because classes are toggled by script), behaviour in `src/scripts/works/` (`index.ts` filters and URL state, `combobox.ts`, `view.ts`, `preview.ts`). Search normalisation is shared: `src/lib/search.ts`. The `js` class on `<html>` is set inline in `Base.astro`.
-- Images and previews: the archive set (`web_images`) is in `public/img/`. Video projects without a YouTube ID show their animated preview on the work page (`media__preview`, still cover with reduced motion); tiles swap to the animated preview on hover.
-- Full-screen images: the custom lightbox from section 6.4 (`src/components/work/Lightbox.astro`, `src/scripts/lightbox.ts`), with the position bar and the open-in-new-tab button. PhotoSwipe was tried in Stage 8 and removed again.
-- Work page (Stage 4): `src/components/pages/WorkPage.astro` with `src/components/work/` (media, videos, description, lightbox), styles in `src/styles/work.css`, lightbox behaviour in `src/scripts/lightbox.ts` (native `<dialog>`; page scroll lock is CSS `html:has(.lightbox[open])`). Image layout rules in `placeImages()` (`src/lib/media.ts`). The 404 page shows "Projekt nebyl nalezen." under `/work/`.
-- Shell (Stage 5): `src/components/shell/` (Strip, Logo, Footer), `LangSwitch.astro` (with its white copy), styles in `src/styles/shell.css`, behaviour in `src/scripts/shell/` (`strip.ts`, `logo.ts`, `zoom.ts`, `switch-copy.ts`). The zoom state is one registered CSS number `--z` on `<html>` (class `is-zoom`, 0.9 s transition); colours, side column, gap, logo scale and grain are derived from it in `src/styles/global.css`. `Base.astro` takes `kind` (`landing`, `work`, `other`). Scripts in `src/scripts/` end with `export {};` so TypeScript treats them as modules.
-- Focus ring: ink by default (`:focus-visible` in `global.css`), light only in dark areas (footer, lightbox, logo). Never use `currentColor` for it: inverted elements would get a light ring on the light page.
-- Live site: `https://3oa221.github.io/index-tff/`. Every push to `main` deploys it (`.github/workflows/deploy.yml`); CI (`ci.yml`) also runs check and build on pushes and pull requests. Use a branch and a pull request for larger changes so the live site is not broken by an unfinished stage.
-- Node runs the `.ts` scripts directly (type stripping): use only erasable TypeScript syntax there.
+- Node runs the `.ts` scripts directly (type stripping): only erasable TypeScript syntax there.
+- Content folders (v0.6): `portfolio/`, `books/`, `events/`, `music/`, `incoming/` at the top level (section 7). Empty until the Stage 2 migration; until then the v0.5 data in `src/content/` and `public/img/` is still the source.
+- Animated WebP check (Stage 1): `portfolio/02/preview.webp` (640 × 360, 20 frames) through `<Image>` and `getImage({ width: 320 })` stays animated (20 frames each). Re-encoding at the same size made it slightly larger (68.0 KB to 72.4 KB): in Stage 2, pass files through unprocessed when no resize is needed, so the image output stays at or below today's size.
+- Routing (still v0.5): Czech pages in `src/pages/`, English in `src/pages/en/`, shared components in `src/components/pages/`.
+- Live site: `https://3oa221.github.io/index-tff/`. Every push to `main` deploys it (`.github/workflows/deploy.yml`); CI (`ci.yml`) runs check and build on pushes to `main` and on pull requests.
 
 ## 2. Rules from the user
 
-- Short answers, restrained tone, no emojis. Use Python for any calculation. Never fabricate; say what you did not check.
+- Short answers, restrained tone, no emojis. Use Python (or a script) for any calculation, never mental arithmetic. Never fabricate; say plainly what you did not check.
 - Work titles are never translated: the creator's original title is shown in both languages.
-- The authors' text and formatting stay exactly as in the data: capitalisation, line breaks, typos. English descriptions are labelled drafts. Show handles exactly as in the data.
-- No invented image captions. No copyright line in the footer.
-- The user keeps their own `README.md` in the repository and keeps it static (no version line). Do not overwrite it or add version information to it.
-- Every stage ends with change notes in release-notes style: Added / Changed / Removed / Fixed.
-- No personal data beyond what is in section 9. Consent for every author is confirmed by the user.
+- The authors' text and formatting stay exactly as in the data: capitalisation, line breaks, typos. English descriptions are labelled drafts. Handles exactly as in the data.
+- No invented image captions or alt texts. No copyright line in the footer.
+- Every stage ends with change notes: Added / Changed / Removed / Fixed.
+- No personal data beyond what is in the data files. Consent for every author is confirmed by the user.
+- Desktop only. There is no phone layout and none is wanted now; the site must work in narrower desktop windows down to 560 px wide. Do not add a separate small-screen layout.
+- All code, identifiers, file names and URL fragments are in English. User-facing text is Czech and English.
+- `README.md` is the user's document. It is replaced once, in Stage 7, by the version supplied with the build prompt, adjusted only where the build differs from what it describes, and shown to the user before the commit. Never add version numbers to it.
 
-## 3. Toolchain (tested on 17 Nov 2026 in a Linux sandbox)
+## 3. Toolchain (unchanged from v0.5; tested 17 Nov 2026, in use on the live site)
 
-Use exactly these, with npm and a committed `package-lock.json`:
+npm with a committed `package-lock.json`. Keep the exact versions already in `package.json`:
 
-| Package                                                        | Version    | Note                                                                              |
-| -------------------------------------------------------------- | ---------- | --------------------------------------------------------------------------------- |
-| astro                                                          | 7.4.12     | Needs Node 22.23.4 or newer; the GitHub deploy action defaults to Node 24         |
-| unocss                                                         | 66.13.0    | Also install `@unocss/astro` 66.13.0 (the `unocss/astro` import fails without it) |
-| typescript                                                     | 6.0.3      | Do **not** use TypeScript 7: `@astrojs/check` requires TypeScript 5 or 6          |
-| @astrojs/check                                                 | 0.9.12     | `astro check` passed with 0 errors                                                |
-| @fontsource/inter, /newsreader, /space-grotesk, /ibm-plex-mono | 5.3.0 each | Czech needs the `latin-ext` files too                                             |
-| vite-plus (dev)                                                | 1.7.0      | Optional helper, see below                                                        |
+| Package                                                        | Version    | Note                                                                  |
+| -------------------------------------------------------------- | ---------- | --------------------------------------------------------------------- |
+| astro                                                          | 7.4.12     | Node 22.23.4 or newer; the deploy action uses Node 24                 |
+| unocss + @unocss/astro                                         | 66.13.0    | `presetWind4` from `unocss`; the integration injects `uno.css` itself |
+| typescript                                                     | 6.0.3      | Not TypeScript 7 (`@astrojs/check` needs 5 or 6)                      |
+| @astrojs/check                                                 | 0.9.12     |                                                                       |
+| @fontsource/inter, /newsreader, /space-grotesk, /ibm-plex-mono | 5.3.0 each | Include the `latin-ext` files (Czech)                                 |
+| @types/node (dev)                                              | 24.19.2    |                                                                       |
+| vite-plus (dev)                                                | 1.7.0      | `vp check` for format and lint only; never `vp dev` / `vp build`      |
 
-Verified working: Astro 7.4.12 with UnoCSS (`presetWind4` imported from `unocss`), TypeScript strict, `astro check` and `astro build` with a `base` path. The generated site linked its CSS as `<base>/_astro/...`.
+Remove `lite-youtube-embed` if nothing uses it any more. New dependencies only when the specification names them or a stage cannot be done without one; pin exact versions and say why in the change notes. Candidates already foreseen: `@playwright/test` (dev, browser tests, Stage 8), a `.docx` text converter such as `mammoth` and a PDF text extractor such as `unpdf` (dev, only inside the add-work script, Stage 6). None of these is tested yet.
 
-Tested config files:
+Fonts and weights: Inter 400/700 (UI), Newsreader 400 and 700 italic (the word "text", index titles, descriptions where the prototype uses it), Space Grotesk 400/700 (the word "forma", book titles, the footer "about" text in 400), IBM Plex Mono 400/700 (the word "funkce", small labels).
 
-`astro.config.mjs`
-
-```js
-import { defineConfig } from 'astro/config';
-import UnoCSS from 'unocss/astro';
-export default defineConfig({
-  site: 'https://3oa221.github.io',
-  base: '/index-tff',
-  integrations: [UnoCSS()],
-  // add i18n here (section 5.8)
-});
-```
-
-`uno.config.ts`
-
-```ts
-import { defineConfig, presetWind4 } from 'unocss';
-export default defineConfig({
-  presets: [presetWind4()],
-  theme: { colors: { ink: '#202020', surface: '#DCDCDC' } },
-});
-```
-
-`tsconfig.json`
-
-```json
-{
-  "extends": "astro/tsconfigs/strict",
-  "include": [".astro/types.d.ts", "**/*"],
-  "exclude": ["dist"]
-}
-```
-
-Fonts: `import '@fontsource/newsreader/latin-400.css'` and `latin-ext-400.css`; Newsreader italic bold `latin-700-italic.css` and `latin-ext-700-italic.css`; Space Grotesk `latin-700.css` and `latin-ext-700.css`; IBM Plex Mono `latin-700.css` and `latin-ext-700.css`; Inter `latin-400.css`, `latin-700.css` and the `latin-ext` equivalents. Family names: Inter, Newsreader, Space Grotesk, IBM Plex Mono.
-
-Vite+ (`vp` 1.7.0): tested only as a local dev dependency. `npx vp run build` ran `astro build` correctly; `vp check` runs format and lint (it flagged formatting in config files, `vp check --fix` fixes them) and must be configured to ignore `dist/` and `.astro/`. Use `astro dev`, `astro build` and `astro check` directly in `package.json` scripts; never `vp dev` or `vp build` (they run Vite, not Astro). `.astro` files are type-checked by `astro check`. Not tested: Windows, `vp env`, `vp install`. If the user has no Node 22.23.4 or newer, tell them to install Node 24 from nodejs.org (or try `vp env`).
-
-No UI framework (no React, Vue, Solid) on the public site. Behaviour is written as small typed TypeScript modules loaded by the pages.
+No UI framework on the public site. Behaviour is small typed TypeScript modules. Scripts run in Node with type stripping: erasable TypeScript syntax only.
 
 ## 4. GitHub and hosting
 
-- Repository: `3OA221/index-tff`, you have push access. In a cloud session, use the `add_repo` tool with owner `3OA221`, repo `index-tff`, access `push`, run the clone command it returns, then `register_repo_root`.
-- History: Stages 1 and 2 were built in `3OA221/index-tff` (branch `claude/repository-code-replacement-tbiwab`) and merged into this repository. The old plain-HTML site there (`main`) is not touched.
-- Work on `main`. Stage 1 removed the old site files and moved `img/` to `public/img/` and the four favicon files to `public/` (`favicon.ico`, `favicon.svg`, `favicon-64.png`, `apple-touch-icon.png`).
-- Images: `public/img/NN/<file>` where the file names are exactly the `src`, `thumb`, `cover` and `preview` values in section 9 (relative to `img/`). They are already WebP and sized; use the `w`, `h`, `tw` values from the data. No image processing is needed.
-- Hosting: GitHub Pages from this repository. Expected URL `https://3oa221.github.io/index-tff/`, so `site` and `base` are as in `astro.config.mjs`, and every internal link and asset path must respect `base`. A custom domain may come later: keep `base` in one place.
-- CI: `.github/workflows/ci.yml` runs on pushes to `main` and on pull requests, with only the build job (no deploy job), using `build-cmd: npm run check && npm run build` for the Astro action.
-- The deploy workflow (Stage 7) is the one from the Astro documentation:
+- Repository `3OA221/index-tff` (public; push access). In a cloud session: `add_repo` with owner `3OA221`, repo `index-tff`, access `push`, run the clone command it returns, then `register_repo_root`.
+- Versions are branches; `main` is the current version and is live: every push to `main` deploys `https://3oa221.github.io/index-tff/`. Branches: `archive` (the old plain-HTML site, v0.37), `v0.5` (final v0.5, at 88ba4c2, frozen in Stage 1), `fixes-v0.5-2` and `images-v0.5-2` (v0.5 follow-ups, merged). Do not delete or touch `archive`, `v0.5`, `fixes-v0.5-2` or `images-v0.5-2`.
+- v0.6 is developed on `main` (user decision, 12 Dec 2026). Each stage is pushed to `main` after its checks pass, so the live site shows v0.6 as it grows. Every stage must leave the site building and loading (no broken pages), because each push is published.
+- CI (`ci.yml`) runs on pushes to `main` and on pull requests; the deploy (`deploy.yml`) on pushes to `main`. Keep both. A larger risky change inside a stage may go through a short-lived branch and pull request, merged once CI is green.
+- `SITE` and `BASE` stay exported from `astro.config.mjs` only (`SITE = 'https://3oa221.github.io'`, `BASE = '/index-tff'`, `trailingSlash: 'always'`). Every internal link and asset path goes through `withBase()` / `localePath()` in `src/lib/paths.ts`. A custom domain may come later.
+- Commit protocol: one commit per stage (more if large), message `Stage N: title` with the change notes as body. Push to `main` after the stage's checks pass. Never force-push, never commit secrets, never rewrite history.
+- Show the user what you built: at the end of every visual stage, screenshots in Czech and English at 1440 × 900 and at 760 px wide, and say plainly what was and was not checked.
 
-```yaml
-name: Deploy to GitHub Pages
-on:
-  push:
-    branches: [main]
-  workflow_dispatch:
-permissions:
-  contents: read
-  pages: write
-  id-token: write
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout your repository using git
-        uses: actions/checkout@v7
-      - name: Install, build, and upload your site
-        uses: withastro/action@v6
-  deploy:
-    needs: build
-    runs-on: ubuntu-latest
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-    steps:
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v5
+## 6. Decisions already made (do not ask again)
+
+1. Stack, hosting and base path as in sections 3 and 4.
+2. Languages: Czech at the root, English under `/en/` (Astro i18n, `prefixDefaultLocale: false`), `hreflang` alternates, the CZ/EN switch goes to the same view in the other language (same hash, same work). The saved choice (`localStorage` `tff-lang`) only redirects the Czech root page to `/en/`. Changing language is a page navigation, so the music must not stop: use Astro's `<ClientRouter />` with `transition:persist` on the player (or keep the player state across the navigation another way that keeps audio playing). Test it.
+3. Views live in the URL hash, English names only: `#cube`, `#room` (the view called "Místnost" / "Room"), `#index`, `#books`, `#secret` (the hidden "tff" room) and `#work-NN` for an open work. No Czech aliases. An unknown or empty hash gives a random landing. The view state is written with `history.replaceState`.
+4. Every work also gets a pre-rendered page `/work/NN/` (and `/en/work/NN/`) that shows the same work page without the animated shell, for direct links, search engines and visitors without JavaScript. In the app, opening a work stays in place (`#work-NN`); the work page has a `rel="canonical"` to `/work/NN/`. Links to works in the index are real links to `/work/NN/` that the script intercepts.
+5. Filters are not stored in the URL.
+6. Version label `v0.6-dev` in the footer plus the build identifier (`BUILD_ID`). One constant in `src/config/site.ts`.
+7. Images, books, events and music live in top-level content folders (section 7), not in `public/`.
+8. The site is static: no server, no database. "Scripts" means the browser modules (cube, drag, animation, filters, player) and the build or maintenance scripts in `scripts/`.
+
+## 7. Content layout and data
+
+### 7.1 Folders
+
+```
+portfolio/
+  01/                     one folder per work; the folder name is the work id
+    work.yaml             facts about the work (7.2)
+    description.txt       the author's original text (.txt or .md)
+    description.en.txt    the English draft (optional; shown as a draft)
+    *.webp / *.jpg / *.png  images; order and alt texts come from work.yaml
+    preview.webp          optional animated preview (hover, strips, video poster)
+books/
+  kapital-je-mrtvy/       one folder per book: book.yaml + cover image
+events/
+  2026-12-09-holomek/     one folder per event: event.yaml + A3 poster image
+music/
+  playlist.yaml           the track list (7.5)
+  *.mp3                   audio files, when they exist
+incoming/                 drop folder for new works (Stage 6), empty in the repo except a README line
 ```
 
-The action detects the package manager from the lockfile. The user must set Settings, Pages, Source to "GitHub Actions" themselves at Stage 7; you cannot do it. Do not add the deploy workflow before Stage 7.
+- Move the existing data in Stage 2 with a script (not by hand): `src/content/projects/NN.json` → `portfolio/NN/work.yaml` + `description.txt` + `description.en.txt`; images `public/img/NN/*` → `portfolio/NN/` with `git mv` so history is kept. Facets (`src/content/facets.json`) → `portfolio/mediums.yaml`. Books, events and tracks come from `js/books.js`, `js/events.js` and `js/tracks.js` of the prototype, converted by the same script (copy the book covers and the event poster from the prototype zip).
+- Load everything through Astro content collections with the glob/file loaders pointing at these folders, and use Astro's image handling (`image()` in the schema, `<Image>` / `getImage()`) to produce the web sizes and thumbnails at build time. The existing files are already WebP and web-sized, so the output must not be larger than today's 19 MB.
+- Animated WebP: checked in Stage 1, see Project notes.
+- Audio files are referenced as asset URLs (e.g. `import.meta.glob('/music/*.mp3', { query: '?url', import: 'default', eager: true })`), not processed.
 
-- Commit protocol: one commit per stage (more if a stage is large), message `Stage N: title` plus a body with the change notes. Push to `main` after each stage's checks pass. Never force-push, never commit secrets or files outside the repository.
-- Show the user what you built: if a headless browser is available, send screenshots (desktop and 390px wide, Czech and English) at the end of each visual stage and say plainly what you did and did not check.
+### 7.2 `work.yaml`
 
-## 5. Decisions already made (do not ask again)
+Same facts as the v0.5 schema (`src/content.config.ts`), with these changes:
 
-1. Hosting: GitHub Pages, project site with base `/index-tff`.
-2. Languages: Czech is the default at the site root (`/`, `/work/NN/`); English under `/en/` (`/en/`, `/en/work/NN/`). Use Astro's i18n routing with `prefixDefaultLocale: false`. Every page has `hreflang` alternates and the CZ/EN switch links to the same page in the other language. The saved language choice (localStorage `tff-lang`) is used on the root page: if it is `en`, go to `/en/`. No other automatic redirect.
-3. Project URLs: `/work/NN/` with NN the two-digit project id.
-4. Handles: show exactly what is in the data; nothing more is withheld or added.
-5. Version label in the footer: `v0.5` (set in `SITE_VERSION`), plus a build identifier generated at build time (`YYYYMMDD.HHMM.<short commit>`). One constant in one file.
-6. Package manager npm; Node 24.
-7. New features: none yet (section 11).
+- No `id` field (the folder name is the id). Ids are digit strings of any length (`01`, `20`, `105`); the fixed count of 19 and the two-digit rule are removed everywhere (schema, `validate-data.ts`, `check-links.ts`).
+- `title {cs, en}` (identical: never translated), `authors`, `collaborators`, `credits` ({name, role {cs, en} | null}), `year`, `study` (1–4), `mediums` (ids from `portfolio/mediums.yaml`), `format {cs, en}`, `duration` (string or null), `descriptionLang` (`cs` or `sk`), `socials` [{label, url}], `links` [{label {cs, en}, url}].
+- `images`: list of `{ file, alt {cs, en} }` in display order; `cover: <file>` (default: the first image); `preview: <file>` optional; `hasVideo` (boolean); `videos`: list of YouTube IDs.
+- `consent: true` is required; the build fails without it.
+- Description text comes from `description.txt` / `.md` (original) and `description.en.txt` (English draft). Paragraphs split on blank lines; single line breaks kept; text otherwise untouched.
 
-## 10. Stages
+### 7.3 `book.yaml`
 
-At the end of each stage: run the checks, show the output, commit and push to `main`, write change notes (Added / Changed / Removed / Fixed), stop.
+`title {cs, en}`, `authors`, `year`, `price` (number, CZK) or `soldOut: true`, `isbn`, `pages`, `description {cs, en}` (English is a machine draft), `credits` [{role {cs, en}, name (string or {cs, en})}], `artmap` (URL of the book's page on knihy.artmap.cz), `cover: <file>`, `edge` (spine colour; it is the cover colour). The atelier e-mail for the "E-mail" button comes from the site config, not from each book. Sold-out books show no purchase links. Books are shown newest year first (left on the table). Table positions are computed, not stored.
 
-**Stage 1: scaffold.** Done. Cleared the old site files and move the assets (section 4); Astro project with the tested config (section 3), TypeScript strict, UnoCSS with the colour and font tokens (section 7) as theme, fonts, favicons, the base layout (document language, titles, skip link, empty side and content regions), `package.json` scripts (`dev`, `build`, `check`, `lint` via `vp check`), `CLAUDE.md`, the CI workflow.
-Checks: clean `npm ci`, `npm run check`, `npm run build` pass; the CI run on the branch is green (read it with the GitHub tools).
+### 7.4 `event.yaml`
 
-**Stage 2: data and routing.** Done. Put the data in a typed content collection (one JSON file per project plus the facets and the strip items), validated by a schema; write the data from section 9 with a script, not by hand. Czech and English page trees (section 5.2), `/work/NN/` pages for all 19 projects in both languages (placeholder content is fine), `hreflang`, the language switch, a not-found page, one base-path helper used by every link.
-Checks: a script that fails the build if an id is duplicated, a referenced image file is missing under `public/img/`, a medium id is not in the facets, or the number of projects is not 19; all 38 project pages exist; no broken internal links (run a link check on `dist/` and show it).
+`date {cs, en}`, `strip {cs, en}` (the short line in the bar), `title {cs, en}`, `who {cs, en}` or null, `rows` [{label {cs, en}, lines {cs: [], en: []}}], `poster: <file>` (A3 portrait) or none. English texts are drafts.
 
-**Stage 3: landing page and filters (the reference feature).** Done; report in `docs/stage-3-report.md`. About, works section, search, four comboboxes, URL state, grid and list, tile hover preview, live status, empty state (section 6.2).
-Checks: go through every item of 6.2 in a browser at 390px and desktop, in both languages; keyboard-only run; reduced motion; show screenshots. After this stage the skeleton is complete: write a short report (what works and how it was checked, what was not checked, and which later stages a smaller model can do safely with a checklist and which need a strong model).
+### 7.5 `playlist.yaml`
 
-**Stage 4: work page, lightbox, video.** Done. Sections 6.3 and 6.4.
-Checks: every item, for projects with 1, 4, 5 and 17 images, a project with a video ID, a video-only project, a Slovak-text project; both languages; keyboard-only; screenshots.
+List of tracks: `title` and `artist` (string or {cs, en}), `file` (audio file in `music/`, or null while missing), `spotify` or `soundcloud` (one link; it decides the icon), `duration` in seconds (read from the file when there is one), `consent: true`. The current five tracks are placeholders: no music has been chosen yet. Keep them as placeholders (no file) until the user supplies tracks.
 
-**Stage 5: shell and motion.** Done. Announcement strip, side panel, logo and its effects, zoom state, language switch copy, footer, page-state rules for work pages (section 6.1).
-Checks: thresholds of the zoom state at the stated viewport fractions; reduced motion; no flicker when scrolling slowly; screenshots at 390px and desktop.
+### 7.6 Validation (`scripts/validate-data.ts`, part of `npm run build`)
 
-**Stage 6: quality.** Done; report in `docs/stage-6-report.md`. Accessibility pass (6.6) with an automated checker if one is available, performance check, no console errors, link check, `vp check` clean.
+Fail the build with a plain message naming the folder and field when: a required field is missing; `consent` is not true; a referenced file (image, cover, preview, poster, audio) is missing; a medium id is unknown; two works share an id; a description file is missing or empty; a YouTube ID is malformed. Warn (not fail) when an image is larger than 3 MB or an alt text is missing in one language.
 
-**Stage 7: go live.** Done: `.github/workflows/deploy.yml` deploys every push to `main`. Only after the user says so: add the deploy workflow (section 4) on `main`. Tell the user to set Settings, Pages, Source to "GitHub Actions" in `3OA221/index-tff`. After the first run, confirm the site loads at `https://3oa221.github.io/index-tff/` with the right base path.
+## 11. Stages
 
-**Stage 8: new features.** From the user's list (section 11).
+At the end of each stage: run its checks and show the output, commit and push to `main`, write change notes, update "Project notes" above, stop and wait for the user.
 
-## 11. New features
+**Stage 1: freeze v0.5 and ground.** Done. Move the branch `v0.5` to the current `main`. Rewrite `CLAUDE.md`. Set `SITE_VERSION` to `v0.6-dev`. Create the empty content folders. Run the animated WebP check and report the result. The v0.5 interface stays in place and working in this stage.
+Checks: `v0.5` points at the old `main` commit; `npm ci`, `npm run check`, `npm run build` pass; CI and the deploy are green; the live site loads; the animated WebP result shown.
 
-[The user fills this in. If empty at Stage 8, ask once which feature comes first.]
+**Stage 2: content.** Migration script (7.1), the five collections with schemas, removal of the v0.5 interface code that v0.6 replaces (components, styles, browser scripts; keep `src/lib/`, `src/i18n/`, `src/config/`, the layout as a starting point, and `scripts/`), `validate-data.ts` (7.6) and `check-links.ts` without fixed counts, the images through Astro's image pipeline, `/work/NN/` and `/en/work/NN/` pages (plain work page, real content), the not-found page, and until Stage 3 a plain root page listing all works with links, so the live site is never empty or broken.
+Checks: migration is repeatable (running it twice changes nothing); validation fails on a deliberately broken copy (missing image, missing consent, unknown medium) and the messages are shown; all work pages exist; link check clean; total image output size compared with today's 19 MB.
+
+**Stage 3: shell and cube.** Page frame (8.1), random landing (8.2), hash routing (6.3), the cube with dock, burst and pop-up (8.3 without strips), the words and filters (8.6), language switch with the player persisting (placeholder player is fine here), background fade.
+Checks: every item of 8.1, 8.2, 8.3 (1–4), 8.6 in a browser, both languages; the landing weights over 1,000 simulated draws (show the counts); keyboard-only run; reduced motion; screenshots. Write a short report: what works, what was not checked, which remaining stages a smaller model can do with a checklist.
+
+**Stage 4: strips, room, index.** 8.3 (5), 8.4, 8.5.
+Checks: the strip arrangement rule over 150 builds with all works and with a filter (0 violations of the two main rules; show the counts); index order with Czech collation; pop-up sizes for 16:9, 4:3, 4:5 and 9:16 covers; screenshots.
+
+**Stage 5: work, lightbox, books, secret room, player.** 8.7, 8.8, 8.9, 8.10.
+Checks: works with 1, 4, 5 and 17 images, a video ID, a video-only work, a Slovak text; book card for an available and a sold-out book; "tff" typing, `#secret`, opening and closing a work from the room; the music keeps its position across a language switch (with a short test audio file, not committed); Esc order; screenshots.
+
+**Stage 6: adding works and the playlist.** `npm run add-work -- <folder>`: takes a folder with images and a description file (.txt, .md, .docx, or .pdf with a real text layer) plus `work.yaml`, converts the description to `description.txt` (never altering the author's wording; the converted text is shown for review), checks the images, gives the next free id and writes `portfolio/<id>/`. A GitHub Action that runs it when a folder is pushed to `incoming/` on a branch and opens a pull request with the result (nothing goes live without a review and merge). A GitHub issue form "Add a work" with the same fields as `work.yaml`. `portfolio/_template/work.yaml` with comments. The same pattern for a track (`music/`) and a book (`books/`).
+Checks: add a test work from a folder with a .docx description end to end on a test branch (then delete the branch); a folder without consent or with a missing image fails with a clear message; a scanned PDF is refused.
+
+**Stage 7: README.** Replace `README.md` with the supplied version, corrected only where the build differs (paths, commands, field names), show the diff to the user before committing.
+Checks: every command in the README runs as written; every path exists.
+
+**Stage 8: quality.** Accessibility pass with an automated checker (axe via Playwright), Playwright tests run in CI for: each view loads from its hash, "tff" opens the secret room, a work opens and closes, language switch keeps the hash, the strip rule; performance check (image weight, script size); no console errors; `vp check` clean; narrow-window pass at 1000 / 760 / 560 px.
+
+**Stage 9: release.** Only after the user says v0.6 is done: set `SITE_VERSION` to `v0.6`, push to `main`, then create the branch `v0.6` from that commit (the frozen v0.6, like `v0.5`). Confirm the live site at `https://3oa221.github.io/index-tff/` loads with the right base path, the hashes work and the version label is right.
+
+**Stage 10: later.** Open items (scale information per work, phone layout, real music and links, reviewed English texts, event 2's place) only when the user asks.
