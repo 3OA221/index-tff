@@ -1,0 +1,74 @@
+title:
+  cs: Headliners
+  en: Headliners
+authors:
+  - Nat Babczynská
+collaborators: []
+credits: []
+year: 2026
+study: 1
+mediums:
+  - publication
+  - graphics
+format:
+  cs: DVD; design / sazba / vyřazení / tisk / kompletace V1 / DVD menu
+  en: DVD; design / typesetting / imposition / print / assembly V1 / DVD menu
+duration: 1 h 28 min
+descriptionLang: cs
+socials:
+  - label: "@nvdelae"
+    url: https://www.instagram.com/nvdelae/
+links: []
+images:
+  - file: babczynska-tff-selekce.webp
+    alt:
+      cs: Široká koláž částí DVD setu, obalu, brožurky, disku a ručně psaného setlistu, na bílém podkladu s černými skvrnami.
+      en: Wide collage of the DVD set's parts, cover, booklet, disc and handwritten setlist, on white with black speckled shapes.
+  - file: dsc08234.webp
+    alt:
+      cs: DVD obal postavený svisle na světlém pozadí; na obalu jsou nohy v džínách a nápis The 1975.
+      en: The DVD case standing upright against a pale background; the cover shows legs in jeans and the title The 1975.
+  - file: dsc08236.webp
+    alt:
+      cs: Otevřený DVD obal s diskem stojící na ručně psaném setlistu na bílém pozadí.
+      en: The open DVD case with its disc, standing on a handwritten setlist on a white background.
+  - file: dsc08242.webp
+    alt:
+      cs: Pohled shora na stránku brožurky, disk a setlist s černým pruhem s nápisem SET LIST.
+      en: Top view of a booklet page, the disc and a setlist with a black stripe reading SET LIST.
+  - file: dsc08250.webp
+    alt:
+      cs: Otevřený DVD obal ležící na brožurce a setlistu, vedle něj disk.
+      en: The DVD case lying open on a booklet and setlist, with the disc beside it.
+  - file: dsc08251.webp
+    alt:
+      cs: Brožurka s tmavou fotografií z pódia ležící na setlistu vedle otevřeného DVD obalu.
+      en: The booklet with a dark stage photograph lying on the setlist beside the open DVD case.
+  - file: dsc08263.webp
+    alt:
+      cs: Rozevřená dvoustrana brožurky s fotografiemi z koncertu vedle DVD obalu a setlistu.
+      en: Open booklet spread with concert photographs beside the DVD case and setlist.
+  - file: tff-selekce-autora-post-1.webp
+    alt:
+      cs: DVD obal postavený svisle na bílém pozadí s černými skvrnitými tvary.
+      en: The DVD case upright on a white background with black speckled shapes.
+  - file: tff-selekce-autora-post-2.webp
+    alt:
+      cs: Otevřený DVD obal a ručně psaný setlist na bílém pozadí s černými skvrnami.
+      en: The open DVD case and handwritten setlist on white with black speckles.
+  - file: tff-selekce-autora-post-3.webp
+    alt:
+      cs: DVD obal otevřený na setlistu, na bílém pozadí s černými skvrnami.
+      en: The DVD case lying open across the setlist, on black-speckled white.
+  - file: tff-selekce-autora-post-4.webp
+    alt:
+      cs: Snímky obrazovky DVD menu a časové osy střihového programu na bílém pozadí s černými skvrnami.
+      en: Screenshots of the DVD menu and a video-editing timeline over a black-speckled white background.
+  - file: tff-selekce-autora-post-5.webp
+    alt:
+      cs: "Dvě kompozice DVD setu: nahoře brožurka, disk a setlist, dole obaly a brožurky."
+      en: "Two compositions of the DVD set: booklet, disc and setlist above, cases and booklets below."
+cover: dsc08234.webp
+hasVideo: false
+videos: []
+consent: true

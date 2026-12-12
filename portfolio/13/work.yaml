@@ -1,0 +1,37 @@
+title:
+  cs: Milá babičko…
+  en: Milá babičko…
+authors:
+  - Magda Kudělová
+  - Natálie Staníková
+collaborators: []
+credits: []
+year: 2026
+study: 1
+mediums:
+  - textile
+  - photography
+  - installation
+format:
+  cs: Šití, háčkování, fotografie, instalace
+  en: Sewing, crochet, photography, installation
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@mkudelovaa"
+    url: https://www.instagram.com/mkudelovaa/
+  - label: "@llcreative.headll"
+    url: https://www.instagram.com/llcreative.headll/
+links: []
+images:
+  - file: carousel-1.webp
+    alt:
+      cs: Galerijní stěna s malými zarámovanými portréty a dřevěná skříň s otevřenými dveřmi, uvnitř visí bílé háčkované kusy.
+      en: Gallery wall with small framed portraits and a wooden wardrobe with open doors, white crocheted pieces hanging inside.
+  - file: carousel-2.webp
+    alt:
+      cs: Zarámované fotografie žen v bílém oblečení na louce, vedle zarámované stránky textu.
+      en: Framed photographs of women in white clothing in a meadow, hung beside a framed page of text.
+hasVideo: false
+videos: []
+consent: true

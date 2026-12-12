@@ -1,0 +1,38 @@
+title:
+  cs: Narkokapitalismus
+  en: Narcocapitalism
+authors: Laurent de Sutter
+year: 2024
+price: 250
+soldOut: true
+isbn: 978-80-7599-452-3
+pages: 138
+description:
+  cs: "Co mají společného vynález anestetik v polovině 19. století, užívání kokainu nacisty během druhé světové války a vývoj Prozacu? Odpověď zní, že všechny jsou produktem stejné logiky, která definuje naši současnost: „věk anestezie“. Laurent de Sutter ukazuje, jak rozsáhlé aspekty našeho života jsou dnes charakterizovány ovládáním našich emocí prostřednictvím drog – od každodenního užívání prášků na spaní až po tvrdá narkotika. Chemie se stala naší součástí natolik, že ani nevidíme, jak moc nás změnila."
+  en: "What do the invention of anaesthetics in the mid-19th century, the Nazis’ use of cocaine in the Second World War and the development of Prozac have in common? The answer is that all of them are products of the same logic that defines our present: the “age of anaesthesia”. Laurent de Sutter shows how many aspects of our lives are now characterised by the control of our emotions through drugs, from everyday sleeping pills to hard narcotics. Chemistry has become part of us so thoroughly that we do not even see how much it has changed us."
+credits:
+  - role:
+      cs: Překlad
+      en: Translation
+    name: Josef Řídký
+  - role:
+      cs: Epilog
+      en: Epilogue
+    name: Katarína Hládeková
+  - role:
+      cs: Grafický design
+      en: Graphic design
+    name: Lucie Siudová @vnociupijje
+  - role:
+      cs: Vydala
+      en: Published by
+    name:
+      cs: Ostravská univerzita 2024, ateliér Text Forma Funkce
+      en: University of Ostrava 2024, Text Forma Funkce atelier
+  - role:
+      cs: Originál
+      en: Original
+    name: © Laurent de Sutter 2017
+artmap: https://knihy.artmap.cz/narkokapitalismus/
+cover: cover.webp
+edge: "#c3362f"

@@ -1,0 +1,47 @@
+title:
+  cs: Ideologie a virtuální město
+  en: Ideology and the Virtual City
+authors: Jon Bailes
+year: 2023
+price: 250
+isbn: 978-80-7599-378-6
+pages: 115
+description:
+  cs: Videohry, mocenské fantazie a neoliberalismus. Jon Bailes v knize Ideologie a virtuální město ukazuje, jak počítačové hry zachycují naše vyrovnávání se s nástupem kapitalistické modernity.
+  en: Video games, power fantasies and neoliberalism. In Ideology and the Virtual City, Jon Bailes shows how computer games capture the way we come to terms with the arrival of capitalist modernity.
+credits:
+  - role:
+      cs: Přeložila
+      en: Translation
+    name: Františka Blažková
+  - role:
+      cs: Předmluva a redakce
+      en: Foreword and editing
+    name: Ondřej Trhoň
+  - role:
+      cs: Korektura
+      en: Proofreading
+    name: Barbora Klimtová
+  - role:
+      cs: Grafický design
+      en: Graphic design
+    name: Barbora Gučová
+  - role:
+      cs: Vedoucí projektu
+      en: Project lead
+    name: Jiří Havlíček
+  - role:
+      cs: Podpora
+      en: Support
+    name:
+      cs: Specifický vysokoškolský výzkum SGS 2022, Ostravská univerzita, Fakulta umění, Text Forma Funkce
+      en: Specific university research SGS 2022, University of Ostrava, Faculty of Fine Arts, Text Forma Funkce
+  - role:
+      cs: Originál
+      en: Original
+    name:
+      cs: Ideology and the Virtual City, © 2018 Jon Bailes, John Hunt Publishing; české vydání 2023 na základě licence
+      en: Ideology and the Virtual City, © 2018 Jon Bailes, John Hunt Publishing; Czech edition 2023 under licence
+artmap: https://knihy.artmap.cz/ideologie-a-virtualni-mesto/
+cover: cover.webp
+edge: "#c8c8be"

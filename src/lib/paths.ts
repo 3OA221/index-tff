@@ -31,11 +31,6 @@ export function absoluteUrl(sitePath: string): string {
   return new URL(sitePath, import.meta.env.SITE).href;
 }
 
-/** Image path under public/img/. */
-export function imgPath(file: string): string {
-  return withBase(`img/${file}`);
-}
-
 /** Language-neutral path of a project page. */
 export function workPath(id: string): string {
   return `/work/${id}/`;

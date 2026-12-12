@@ -1,6 +1,5 @@
 ---
 import { fmt, ui, type Lang } from '../../i18n/ui';
-import { imgPath } from '../../lib/paths';
 import type { Project } from '../../lib/projects';
 
 interface Props {
@@ -10,11 +9,11 @@ interface Props {
 const { lang, project: p } = Astro.props;
 const t = ui[lang];
 // The project's own cover is the poster: no YouTube image is requested on page load.
-const poster = imgPath(p.media.cover.src);
+const poster = p.cover.src;
 ---
 
 {
-  p.media.videoEmbed.map((id) => (
+  p.videos.map((id) => (
     <div class="media__video">
       <lite-youtube
         videoid={id}

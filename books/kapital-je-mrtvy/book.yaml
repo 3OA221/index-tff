@@ -1,0 +1,25 @@
+title:
+  cs: Kapitál je mrtvý. Je tohle horší?
+  en: Capital Is Dead. Is This Something Worse?
+authors: McKenzie Wark
+year: 2025
+price: 365
+isbn: 978-80-7599-502-5
+pages: 238
+description:
+  cs: McKenzie Wark v radikální a vizionářské knize tvrdí, že s tím, jak data prostoupila celou propojenou společnost, vznikl nový způsob výroby. Jeho prostředky už neovládají kapitalisté se svými továrnami, ale ti, kdo řídí tok informací.
+  en: In this radical and visionary book McKenzie Wark argues that as data has spread through every part of a networked society, a new mode of production has emerged. Its means are no longer controlled by capitalists with their factories, but by those who control the flow of information.
+credits:
+  - role:
+      cs: Vydala
+      en: Published by
+    name:
+      cs: Ostravská univerzita 2025
+      en: University of Ostrava 2025
+  - role:
+      cs: Originál
+      en: Original
+    name: "Capital Is Dead: Is This Something Worse?, Verso 2019"
+artmap: https://knihy.artmap.cz/kapital-je-mrtvy/
+cover: cover.webp
+edge: "#64597f"

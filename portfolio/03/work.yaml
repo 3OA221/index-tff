@@ -1,0 +1,41 @@
+title:
+  cs: tati a mami
+  en: tati a mami
+authors:
+  - Eliška Bílá
+collaborators: []
+credits: []
+year: 2025
+study: 3
+mediums:
+  - object
+format:
+  cs: Prsteny
+  en: Rings
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@925.system"
+    url: https://www.instagram.com/925.system/
+links: []
+images:
+  - file: bila-post.webp
+    alt:
+      cs: Detail rukou zakrývajících obličej, na prstech několik hmotných stříbrných a bílých prstenů.
+      en: Close-up of hands covering a face, with several chunky silver and white rings on the fingers.
+  - file: bila-post-2.webp
+    alt:
+      cs: Osoba v černém oblečení sedí před bílým pozadím, ruce opřené o kolena, na prstech několik prstenů.
+      en: A person in black clothing seated against a white background, hands resting on the knees, wearing several rings.
+  - file: bila-post-3.webp
+    alt:
+      cs: Detail prstů s nepravidelnými prsteny, jedním průhledným jako sklo a jedním bílým, na tmavém pozadí.
+      en: Close-up of fingers wearing irregular rings, one clear and glass-like, one white, against a dark background.
+  - file: bila-post-4.webp
+    alt:
+      cs: Několik rozbitých i celých prstenů ležících na bílém chlupatém povrchu.
+      en: Several broken and whole rings lying on a white fluffy surface.
+cover: bila-post-2.webp
+hasVideo: false
+videos: []
+consent: true

@@ -1,0 +1,34 @@
+title:
+  cs: ORIGINAL SONIC SOUND MODULE
+  en: ORIGINAL SONIC SOUND MODULE
+authors:
+  - Zuzana Lovászová
+collaborators: []
+credits: []
+year: 2025
+study: 4
+mediums:
+  - object
+  - sound
+format:
+  cs: Objekt
+  en: Object
+duration: null
+descriptionLang: sk
+socials:
+  - label: "@zuzizuzi_zuzi"
+    url: https://www.instagram.com/zuzizuzi_zuzi/
+links: []
+images:
+  - file: 1.webp
+    alt:
+      cs: "Zvukový modul: změť drátů a součástek se zástrčkou na tmavém pozadí s malým štítkem ORIGINAL SONIC SOUND MODULE."
+      en: "The sound module: a tangle of wires and components with a plug, on a dark background, with a small label reading ORIGINAL SONIC SOUND MODULE."
+  - file: 2.webp
+    alt:
+      cs: Průhledná schránka modulu z taveného plexiskla s dráty a růžovou zástrčkou na tmavé látce.
+      en: The module's clear, melted plexiglass housing with wires and a pink plug on dark fabric.
+cover: 2.webp
+hasVideo: true
+videos: []
+consent: true

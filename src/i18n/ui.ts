@@ -4,10 +4,8 @@ export const DEFAULT_LANG: Lang = 'cs';
 
 /** localStorage key for the language the visitor chose with the switch. */
 export const LANG_STORAGE_KEY = 'tff-lang';
-/** localStorage key for the works view (grid or list). */
-export const VIEW_STORAGE_KEY = 'tff-view';
 
-/** Interface strings (spec section 8). Content strings come from src/content/. */
+/** Interface strings (spec section 8). Content strings come from the content folders (portfolio/, books/, events/, music/). */
 export const ui = {
   cs: {
     skip: 'Přeskočit na obsah',

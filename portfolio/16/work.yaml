@@ -1,0 +1,44 @@
+title:
+  cs: Štruktúra miesta
+  en: Štruktúra miesta
+authors:
+  - Petra Šimonová
+collaborators: []
+credits: []
+year: 2026
+study: 2
+mediums:
+  - photography
+format:
+  cs: Cyklus fotografií
+  en: Photo series
+duration: null
+descriptionLang: sk
+socials:
+  - label: "@petttula_"
+    url: https://www.instagram.com/petttula_/
+links:
+  - label:
+      cs: Web autorky
+      en: Author's website
+    url: https://petrasimonova.hotglue.me/
+images:
+  - file: struktura-miesta-simonova-01.webp
+    alt:
+      cs: Sněhový povrch vymodelovaný větrem s tmavými stíny v hřebenech.
+      en: Wind-sculpted snow surface with dark shadows in its ridges.
+  - file: struktura-miesta-simonova-02.webp
+    alt:
+      cs: Zasněžený svah pokrytý stopami.
+      en: Snow slope covered in footprints.
+  - file: struktura-miesta-simonova-03.webp
+    alt:
+      cs: Neustlaná postel u zdi osvětlené pruhem teplého světla.
+      en: An unmade bed beside a wall lit by a band of warm light.
+  - file: struktura-miesta-simonova-04.webp
+    alt:
+      cs: Detail zdi s pruhem teplého slunečního světla nad stínem.
+      en: Close-up of a wall with a band of warm sunlight above a shadowed area.
+hasVideo: false
+videos: []
+consent: true

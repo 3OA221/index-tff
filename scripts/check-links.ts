@@ -4,7 +4,7 @@
  * - it starts with the base path or the site URL with the base (both from astro.config.mjs)
  * - the target file exists in dist/ (a path ending in / means its index.html)
  * - a #fragment exists as an id in the target page
- * Also checks that every project has a Czech and an English page.
+ * Also checks that every work in portfolio/ has a Czech and an English page.
  */
 import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
@@ -79,9 +79,7 @@ for (const page of pages) {
   }
 }
 
-const ids = readdirSync(join(root, 'src', 'content', 'projects'))
-  .filter((f) => f.endsWith('.json'))
-  .map((f) => f.slice(0, -5));
+const ids = readdirSync(join(root, 'portfolio')).filter((d) => /^\d+$/.test(d));
 let projectPages = 0;
 for (const id of ids) {
   for (const prefix of ['', 'en/']) {
@@ -96,5 +94,5 @@ if (errors.length) {
   process.exit(1);
 }
 console.log(
-  `Link check passed: ${pages.length} pages, ${checked} internal links, ${projectPages} project pages.`,
+  `Link check passed: ${pages.length} pages, ${checked} internal links, ${projectPages} work pages.`,
 );

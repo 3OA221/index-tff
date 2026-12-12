@@ -1,0 +1,38 @@
+title:
+  cs: Podklady pro teorii Dívky
+  en: Preliminary Materials for a Theory of the Young-Girl
+authors: Tiqqun
+year: 2019
+price: 200
+soldOut: true
+isbn: 978-80-906381-5-0
+pages: 149
+description:
+  cs: "Dívka je v současnosti nejluxusnější komoditou na trhu s výrobky podléhajícími rychlé zkáze, vlajkovou lodí mezi zbožím páté průmyslové revoluce, tou, jež prodává všechny ostatní, od životního pojištění až po jadernou elektrárnu, monstrózní, ale velmi skutečný sen těch nejdrzejších a nejvrtošivějších obchodníků: autonomním zbožím, jež chodí, mluví a umlčuje, konečně živou věcí, která se již života nezmocňuje, ale stravuje ho."
+  en: "The Girl is currently the most luxurious commodity on the market of perishable goods, the flagship of the fifth industrial revolution, the one that sells all the others, from life insurance to the nuclear power plant: a monstrous but very real dream of the most brazen and capricious merchants, an autonomous commodity that walks, talks and silences, at last a living thing that no longer seizes life but consumes it."
+credits:
+  - role:
+      cs: Překlad
+      en: Translation
+    name: Sára Vybíralová
+  - role:
+      cs: Doslov
+      en: Afterword
+    name: Václav Janoščík
+  - role:
+      cs: Grafika
+      en: Graphic design
+    name: Tereza Boturová
+  - role:
+      cs: Vydal
+      en: Published by
+    name: Display 2019
+  - role:
+      cs: Originál
+      en: Original
+    name:
+      cs: Premiers matériaux pour une théorie de la Jeune-Fille, Mille et une nuits, 2001
+      en: Premiers matériaux pour une théorie de la Jeune-Fille, Mille et une nuits, 2001
+artmap: https://knihy.artmap.cz/podklady-pro-teorii-divky/
+cover: cover.webp
+edge: "#2b2a29"

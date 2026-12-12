@@ -1,0 +1,40 @@
+date:
+  cs: 9. 12. 2026
+  en: 9 Dec 2026
+strip:
+  cs: 9. 12. 2026 · přednáška/konzultace · Pavel Holomek
+  en: 9 Dec 2026 · lecture/consultation · Pavel Holomek
+title:
+  cs: Přednáška / konzultace
+  en: Lecture / consultation
+who:
+  cs: Pavel Holomek a.k.a. Pajinač
+  en: Pavel Holomek a.k.a. Pajinač
+rows:
+  - label:
+      cs: Místo
+      en: Place
+    lines:
+      cs:
+        - Fakulta umění OU
+        - ateliér TFF, místnost 334
+      en:
+        - Faculty of Fine Arts, OU
+        - TFF atelier, room 334
+  - label:
+      cs: Téma
+      en: Topic
+    lines:
+      cs:
+        - Jeho tvorba a vizuální identita
+      en:
+        - His work and visual identity
+  - label:
+      cs: Stav
+      en: Status
+    lines:
+      cs:
+        - Téma a přesný obsah se zatím ladí.
+      en:
+        - The topic and exact content are still being worked out.
+poster: poster.webp

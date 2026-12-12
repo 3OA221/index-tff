@@ -42,12 +42,6 @@
 
 /* ---------- Information ---------- */
 
-.work__number {
-  margin: 0 0 0.75rem;
-  font-family: var(--font-funkce);
-  font-weight: 700;
-  font-size: 1.05rem;
-}
 .work__title {
   margin: 0;
   font-size: clamp(2rem, 5vw, 3.6rem);

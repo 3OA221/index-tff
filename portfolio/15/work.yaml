@@ -1,0 +1,31 @@
+title:
+  cs: "CYPHER zine vol. 1: Jamaican activism??"
+  en: "CYPHER zine vol. 1: Jamaican activism??"
+authors:
+  - Patricie Nekudová
+collaborators:
+  - name: Klára Kajzerová
+    role:
+      cs: autorka CYPHER zine vol. 2
+      en: author of CYPHER zine vol. 2
+credits: []
+year: 2025
+study: 3
+mediums:
+  - zine
+  - motion
+format:
+  cs: Zin a video
+  en: Zine and video
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@nechpatspat"
+    url: https://www.instagram.com/nechpatspat/
+links: []
+images: []
+cover: cover.webp
+preview: preview.webp
+hasVideo: true
+videos: []
+consent: true

@@ -1,0 +1,37 @@
+title:
+  cs: re:member
+  en: re:member
+authors:
+  - Sasha Tymkovych
+collaborators: []
+credits: []
+year: 2026
+study: 1
+mediums:
+  - poster
+  - graphics
+format:
+  cs: Grafika, tisk (série plakátů)
+  en: Graphics, print (poster series)
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@sstmkv"
+    url: https://www.instagram.com/sstmkv/
+links: []
+images:
+  - file: carousel-01.webp
+    alt:
+      cs: Černý plakát s dětskou fotografií, menší bílý plakát s rozptýlenými body a nápisem re:member.
+      en: Black poster with a childhood photograph, a smaller white poster with scattered dots, and the text re:member.
+  - file: carousel-03.webp
+    alt:
+      cs: Plakát s černobílou fotografií překrytou vzorem háčkované dečky na bílém pozadí.
+      en: Poster with a black-and-white photograph overlaid with a lace doily pattern, on white.
+  - file: carousel-04.webp
+    alt:
+      cs: Šedotónová kompozice se vzorem háčkované dečky přes fotografii na bílém pozadí s pasovými značkami.
+      en: Greyscale composition of a lace doily pattern over a photograph, on white with registration marks.
+hasVideo: true
+videos: []
+consent: true

@@ -1,0 +1,43 @@
+title:
+  cs: Learned Helplessness
+  en: Learned Helplessness
+authors:
+  - Anastasiya Khramava
+collaborators: []
+credits: []
+year: 2026
+study: 1
+mediums:
+  - interactive
+  - motion
+  - web
+format:
+  cs: Interaktivní digitální projekt / animovaná prezentace
+  en: Interactive digital project / animated presentation
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@exotic_kaktus"
+    url: https://www.instagram.com/exotic_kaktus/
+links:
+  - label:
+      cs: Projekt online
+      en: Project online
+    url: https://precious-pony-9072e0.netlify.app/
+images:
+  - file: obrazek-1.webp
+    alt:
+      cs: Obrazovka telefonu s úvodní stránkou projektu Learned Helplessness a černou kaňkovitou postavou na šedém pozadí s černými organickými tvary.
+      en: Smartphone screen showing the title screen of Learned Helplessness with a black ink-blot character, on grey with black organic shapes.
+  - file: obrazek-3.webp
+    alt:
+      cs: Dvě obrazovky telefonu z projektu, jedna s hrou o péči o postavu a druhá s černou organickou postavou, obklopené černými kaňkovitými tvary.
+      en: Two phone screens from the project, one with a character-care game and one with a black organic character, surrounded by black blot shapes.
+  - file: obrazek-4.webp
+    alt:
+      cs: Tři obrazovky telefonu s minihrami projektu, mimo jiné s přiřazováním tvarů a sudoku, a s otázkou „Do you want to try again?“.
+      en: Three phone screens showing the project's mini-games, including Match the Shapes and Sudoku, and the prompt 'Do you want to try again?'.
+cover: obrazek-3.webp
+hasVideo: true
+videos: []
+consent: true

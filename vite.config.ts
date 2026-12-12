@@ -11,7 +11,12 @@ export default defineConfig({
       'public/**',
       'package-lock.json',
       'README.md',
-      'src/content/**/*.json',
+      // Content written by people and scripts, not formatted.
+      'portfolio/**',
+      'books/**',
+      'events/**',
+      'music/**',
+      'incoming/**',
     ],
     singleQuote: true,
   },

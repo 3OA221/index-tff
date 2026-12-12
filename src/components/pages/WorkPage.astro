@@ -16,6 +16,7 @@ const { lang, project: p } = Astro.props;
 const t = ui[lang];
 const [ordered, mediums] = await Promise.all([getProjects(), getMediums()]);
 const { prev, next } = neighbours(ordered, p.id);
+const position = ordered.findIndex((x) => x.id === p.id) + 1;
 
 const people = [...p.collaborators, ...p.credits].map((c) => (c.role ? `${c.name} (${c.role[lang]})` : c.name));
 const links = [
@@ -28,32 +29,22 @@ const showOriginalTitle = p.title.cs !== p.title.en && lang === 'en';
 <Base lang={lang} title={workTitle(p)} path={workPath(p.id)} kind="work">
   <article class="work">
     <nav class="work-nav" aria-label={t.projects}>
-      <a class="work-nav__link" href={localePath(lang, '/#works')}
-        ><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</a
-      >
+      <a class="work-nav__link" href={localePath(lang, '/')}><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</a>
       <span class="work-nav__pager">
-        {
-          prev && (
-            <a class="work-nav__link" href={localePath(lang, workPath(prev.id))} rel="prev">
-              <span aria-hidden="true">←&nbsp;</span>
-              {t.previousLabel}
-            </a>
-          )
-        }
-        {
-          next && (
-            <a class="work-nav__link" href={localePath(lang, workPath(next.id))} rel="next">
-              {t.nextLabel}
-              <span aria-hidden="true">&nbsp;→</span>
-            </a>
-          )
-        }
+        <span class="work-nav__count">{position} / {ordered.length}</span>
+        <a class="work-nav__link" href={localePath(lang, workPath(prev.id))} rel="prev">
+          <span aria-hidden="true">←&nbsp;</span>
+          {t.previousLabel}
+        </a>
+        <a class="work-nav__link" href={localePath(lang, workPath(next.id))} rel="next">
+          {t.nextLabel}
+          <span aria-hidden="true">&nbsp;→</span>
+        </a>
       </span>
     </nav>
 
     <div class="work__layout">
       <div class="work__info">
-        <p class="work__number">{p.id}</p>
         <h1 class="work__title">{p.title[lang]}</h1>
         {showOriginalTitle && <p class="work__original-title">{p.title.cs}</p>}
 
@@ -106,5 +97,5 @@ const showOriginalTitle = p.title.cs !== p.title.en && lang === 'en';
       <WorkMedia lang={lang} project={p} />
     </div>
   </article>
-  {p.media.images.length > 0 && <Lightbox lang={lang} count={p.media.images.length} />}
+  {p.images.length > 0 && <Lightbox lang={lang} count={p.images.length} />}
 </Base>

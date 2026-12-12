@@ -1,0 +1,46 @@
+title:
+  cs: (SAMOTA)
+  en: (SAMOTA)
+authors:
+  - Sandra Jagschová
+collaborators: []
+credits: []
+year: 2026
+study: 1
+mediums:
+  - zine
+  - photography
+  - graphics
+format:
+  cs: Zin 148 × 210; autorská fotografie / poezie / grafický design / tisk / šitá vazba / sken
+  en: Zine 148 × 210; original photography / poetry / graphic design / print / stitched binding / scan
+duration: null
+descriptionLang: cs
+socials:
+  - label: "@sayd.eey"
+    url: https://www.instagram.com/sayd.eey/
+links: []
+images:
+  - file: carousel-samota-01.webp
+    alt:
+      cs: Zin (SAMOTA) s bílou obálkou na tmavém pozadí s vinětací a ozdobným rámečkem.
+      en: The zine (SAMOTA) with a white cover on a dark vignetted background with an ornamental border.
+  - file: carousel-samota-02.webp
+    alt:
+      cs: Stránka zinu s krátkou básní a malou tmavou fotografií, vyfocená šikmo.
+      en: A zine page with a short poem and a small dark photograph, shot at an angle.
+  - file: carousel-samota-03.webp
+    alt:
+      cs: Dvě překrývající se stránky zinu s písmenem A, černobílými fotografiemi a slovem (KDE.)
+      en: Two overlapping zine pages with a letter A, black-and-white photographs and the word (KDE.)
+  - file: carousel-samota-04.webp
+    alt:
+      cs: Dvoustrana zinu s písmeny SAMOTA zapsanými svisle nad černobílou fotografií tmavé vody.
+      en: Zine spread with the letters of SAMOTA set vertically above a black-and-white photograph of dark water.
+  - file: carousel-samota-05.webp
+    alt:
+      cs: Přehled několika dvoustran zinu na tmavém ozdobném pozadí, vpravo dole QR kód.
+      en: Overview of several zine spreads on a dark ornamental background, with a QR code at the lower right.
+hasVideo: false
+videos: []
+consent: true

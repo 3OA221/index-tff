@@ -1,0 +1,37 @@
+title:
+  cs: k-punk / Výběr z textů
+  en: k-punk / Selected Writings
+authors: Mark Fisher
+year: 2022
+soldOut: true
+isbn: 978-80-7599-253-6
+pages: 204
+description:
+  cs: Výběr z textů kulturního teoretika, spisovatele, filozofa, publicisty a politického aktivisty Marka Fishera (1968–2017), původně psaných pro blog k-punk.
+  en: A selection of texts by the cultural theorist, writer, philosopher, publicist and political activist Mark Fisher (1968–2017), originally written for the blog k-punk.
+credits:
+  - role:
+      cs: Originál
+      en: Original
+    name: "k-punk: The Collected and Unpublished Writings of Mark Fisher (2004–2016)"
+  - role:
+      cs: Grafický design
+      en: Graphic design
+    name: "@matejsumec"
+  - role:
+      cs: Prolog
+      en: Prologue
+    name: "@karlvesely"
+  - role:
+      cs: Překlad
+      en: Translation
+    name: "@ondrejtrhon"
+  - role:
+      cs: Vydala
+      en: Published by
+    name:
+      cs: Ostravská univerzita 2022
+      en: University of Ostrava 2022
+artmap: https://knihy.artmap.cz/k-punk-vyber-z-textu---mark-fisher/
+cover: cover.webp
+edge: "#e0dfdd"

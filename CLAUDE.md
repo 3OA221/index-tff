@@ -6,7 +6,7 @@ Rules and context for every session working on this repository (v0.6). Sections 
 
 Keep this list current at the end of every stage (where things live).
 
-- Status: Stage 1 done (v0.5 frozen in branch `v0.5` at 88ba4c2; `SITE_VERSION` `v0.6-dev`; empty content folders). The live interface is still v0.5 until Stage 2/3 replace it.
+- Status: Stages 1 and 2 done. The live root page is an interim plain list of works (`src/components/pages/HomePage.astro`) until Stage 3.
 - Astro static site, TypeScript strict, UnoCSS (`presetWind4`). No UI framework.
 - `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Every internal link and asset path goes through `withBase()` / `localePath()` in `src/lib/paths.ts`; never write the base path or `/en` by hand.
 - Version label: `SITE_VERSION` in `src/config/site.ts`. Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`). Footer string `draftVersion` in `src/i18n/ui.ts`.
@@ -14,9 +14,13 @@ Keep this list current at the end of every stage (where things live).
 - `vp check` settings (format and lint ignores) are in `vite.config.ts`; Astro does not read that file. `README.md` is excluded from formatting (the user's document).
 - `@types/node` is a dev dependency so `astro check` accepts the Node imports in `src/lib/build.ts`.
 - Node runs the `.ts` scripts directly (type stripping): only erasable TypeScript syntax there.
-- Content folders (v0.6): `portfolio/`, `books/`, `events/`, `music/`, `incoming/` at the top level (section 7). Empty until the Stage 2 migration; until then the v0.5 data in `src/content/` and `public/img/` is still the source.
-- Animated WebP check (Stage 1): `portfolio/02/preview.webp` (640 × 360, 20 frames) through `<Image>` and `getImage({ width: 320 })` stays animated (20 frames each). Re-encoding at the same size made it slightly larger (68.0 KB to 72.4 KB): in Stage 2, pass files through unprocessed when no resize is needed, so the image output stays at or below today's size.
-- Routing (still v0.5): Czech pages in `src/pages/`, English in `src/pages/en/`, shared components in `src/components/pages/`.
+- Content: `portfolio/NN/` (work.yaml, description.txt, description.en.txt, images), `portfolio/mediums.yaml`, `books/<slug>/` (book.yaml, cover.webp), `events/<date-name>/` (event.yaml, poster.webp), `music/playlist.yaml`, `incoming/`. Written once from the v0.5 data and the prototype by `node scripts/migrate-v06.ts <prototype folder>` (repeatable; the v0.5 sources are gone now, so it is history). Content folders are excluded from `vp check` formatting.
+- Collections in `src/content.config.ts`: `works` (glob `[0-9]*/work.yaml`, id = folder name), `mediums`, `books`, `events` (id = folder name), `tracks` (`music/playlist.yaml`, id = position). Images through `image()`. YAML is read with `yaml` (pinned, the version Astro already uses).
+- Works access: `getProjects()` in `src/lib/projects.ts` (adds id, resolved cover, description texts read from the folder; default order title A–Z with Czech collation). Previous / next wrap.
+- Images: originals are served unprocessed (`image.file.src`); thumbnails `THUMB_WIDTH` 640 px via `getImage()` (`src/lib/media.ts`, `WorkMedia.astro`). Previews pass through unprocessed (still animated). The v0.5 `*-thumb.webp` files were removed.
+- Playlist tracks without a file are placeholders (`consent: false`); validation requires `consent: true` only for a track with an audio file.
+- `npm run build` = `scripts/validate-data.ts` (7.6; takes an optional root folder, used for the broken-copy test) + `astro build` + `scripts/check-links.ts` (internal links, fragments, a Czech and English page for every work folder).
+- Still from v0.5, to be replaced: work page `src/components/pages/WorkPage.astro` + `src/components/work/` + `src/styles/work.css` (Stage 5 ports the v0.6 version), lightbox `src/scripts/lightbox.ts`, `lite-youtube-embed` in `WorkVideos.astro`, footer `src/components/shell/Footer.astro` and `LangSwitch.astro` with interim styles in `src/styles/shell.css` (Stage 3). Base layout `src/layouts/Base.astro` (`kind` sets `data-page`; work pages are white).
 - Live site: `https://3oa221.github.io/index-tff/`. Every push to `main` deploys it (`.github/workflows/deploy.yml`); CI (`ci.yml`) runs check and build on pushes to `main` and on pull requests.
 
 ## 2. Rules from the user
@@ -132,7 +136,7 @@ At the end of each stage: run its checks and show the output, commit and push to
 **Stage 1: freeze v0.5 and ground.** Done. Move the branch `v0.5` to the current `main`. Rewrite `CLAUDE.md`. Set `SITE_VERSION` to `v0.6-dev`. Create the empty content folders. Run the animated WebP check and report the result. The v0.5 interface stays in place and working in this stage.
 Checks: `v0.5` points at the old `main` commit; `npm ci`, `npm run check`, `npm run build` pass; CI and the deploy are green; the live site loads; the animated WebP result shown.
 
-**Stage 2: content.** Migration script (7.1), the five collections with schemas, removal of the v0.5 interface code that v0.6 replaces (components, styles, browser scripts; keep `src/lib/`, `src/i18n/`, `src/config/`, the layout as a starting point, and `scripts/`), `validate-data.ts` (7.6) and `check-links.ts` without fixed counts, the images through Astro's image pipeline, `/work/NN/` and `/en/work/NN/` pages (plain work page, real content), the not-found page, and until Stage 3 a plain root page listing all works with links, so the live site is never empty or broken.
+**Stage 2: content.** Done. Migration script (7.1), the five collections with schemas, removal of the v0.5 interface code that v0.6 replaces (components, styles, browser scripts; keep `src/lib/`, `src/i18n/`, `src/config/`, the layout as a starting point, and `scripts/`), `validate-data.ts` (7.6) and `check-links.ts` without fixed counts, the images through Astro's image pipeline, `/work/NN/` and `/en/work/NN/` pages (plain work page, real content), the not-found page, and until Stage 3 a plain root page listing all works with links, so the live site is never empty or broken.
 Checks: migration is repeatable (running it twice changes nothing); validation fails on a deliberately broken copy (missing image, missing consent, unknown medium) and the messages are shown; all work pages exist; link check clean; total image output size compared with today's 19 MB.
 
 **Stage 3: shell and cube.** Page frame (8.1), random landing (8.2), hash routing (6.3), the cube with dock, burst and pop-up (8.3 without strips), the words and filters (8.6), language switch with the player persisting (placeholder player is fine here), background fade.

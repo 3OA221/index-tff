@@ -1,0 +1,51 @@
+# Placeholders until the musicians send their tracks: no file, nothing plays.
+- title:
+    cs: Název skladby 1
+    en: Track title 1
+  artist:
+    cs: Autor / autorka
+    en: Artist
+  file: null
+  soundcloud: https://soundcloud.com/
+  duration: 168
+  consent: false
+- title:
+    cs: Název skladby 2
+    en: Track title 2
+  artist:
+    cs: Autor / autorka
+    en: Artist
+  file: null
+  spotify: https://open.spotify.com/
+  duration: 201
+  consent: false
+- title:
+    cs: Název skladby 3
+    en: Track title 3
+  artist:
+    cs: Autor / autorka
+    en: Artist
+  file: null
+  soundcloud: https://soundcloud.com/
+  duration: 245
+  consent: false
+- title:
+    cs: Název skladby 4
+    en: Track title 4
+  artist:
+    cs: Autor / autorka
+    en: Artist
+  file: null
+  spotify: https://open.spotify.com/
+  duration: 132
+  consent: false
+- title:
+    cs: Název skladby 5
+    en: Track title 5
+  artist:
+    cs: Autor / autorka
+    en: Artist
+  file: null
+  soundcloud: https://soundcloud.com/
+  duration: 217
+  consent: false

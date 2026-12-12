@@ -1,8 +1,8 @@
 ---
 import WorkVideos from './WorkVideos.astro';
 import { fmt, ui, type Lang } from '../../i18n/ui';
-import { placeImages } from '../../lib/media';
-import { imgPath } from '../../lib/paths';
+import { getImage } from 'astro:assets';
+import { placeImages, THUMB_WIDTH } from '../../lib/media';
 import type { Project } from '../../lib/projects';
 
 interface Props {
@@ -11,11 +11,17 @@ interface Props {
 }
 const { lang, project: p } = Astro.props;
 const t = ui[lang];
-const { grid, items } = placeImages(p.media.images);
+const { grid, items } = placeImages(p.images);
+// Originals are served as they are (already web-sized WebP); only the thumbnails are made here.
+const thumbs = await Promise.all(
+  items.map(({ image: { file } }) =>
+    file.width > THUMB_WIDTH ? getImage({ src: file, width: THUMB_WIDTH, format: 'webp' }).then((r) => r.src) : file.src,
+  ),
+);
 const hasImages = items.length > 0;
-const hasEmbeds = p.media.videoEmbed.length > 0;
+const hasEmbeds = p.videos.length > 0;
 // A video without an ID yet and no images: its animated preview plays on the page (no play button).
-const showPreview = p.media.hasVideo && !hasEmbeds && !hasImages && Boolean(p.media.preview);
+const showPreview = p.hasVideo && !hasEmbeds && !hasImages && Boolean(p.preview);
 
 // Media column: about 55% of the main column from 1100px, full width below.
 const sizesFull = '(min-width: 1100px) 46vw, (min-width: 900px) 64vw, 100vw';
@@ -34,18 +40,18 @@ const sizesHalf = '(min-width: 1100px) 23vw, (min-width: 900px) 32vw, (min-width
                 type="button"
                 class="media__open"
                 data-lightbox-index={i}
-                data-full={imgPath(image.src)}
-                data-w={image.w}
-                data-h={image.h}
+                data-full={image.file.src}
+                data-w={image.file.width}
+                data-h={image.file.height}
               >
                 <span class="visually-hidden">{fmt(t.enlarge, { n: i + 1 })}</span>
                 <img
                   class="media__img"
-                  src={imgPath(image.thumb)}
-                  srcset={`${imgPath(image.thumb)} ${image.tw}w, ${imgPath(image.src)} ${image.w}w`}
+                  src={thumbs[i]}
+                  srcset={`${thumbs[i]} ${Math.min(THUMB_WIDTH, image.file.width)}w, ${image.file.src} ${image.file.width}w`}
                   sizes={full ? sizesFull : sizesHalf}
-                  width={image.w}
-                  height={image.h}
+                  width={image.file.width}
+                  height={image.file.height}
                   alt={image.alt[lang]}
                   loading={i < 2 ? 'eager' : 'lazy'}
                   decoding="async"
@@ -61,13 +67,13 @@ const sizesHalf = '(min-width: 1100px) 23vw, (min-width: 900px) 32vw, (min-width
           <picture>
             <source
               media="(prefers-reduced-motion: no-preference)"
-              srcset={imgPath(p.media.preview!)}
+              srcset={p.preview!.src}
               type="image/webp"
             />
             <img
-              src={imgPath(p.media.cover.src)}
-              width={p.media.cover.w}
-              height={p.media.cover.h}
+              src={p.cover.src}
+              width={p.cover.width}
+              height={p.cover.height}
               alt=""
               decoding="async"
             />

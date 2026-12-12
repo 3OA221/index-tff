@@ -10,7 +10,7 @@ interface Props {
 const { lang, path } = Astro.props;
 ---
 
-<div class="side-switch" data-switch>
+<div class="side-switch">
   <nav class="lang-switch" aria-label={ui[lang].language}>
     {
       LANGS.map((l) => (
@@ -27,17 +27,8 @@ const { lang, path } = Astro.props;
       ))
     }
   </nav>
-  {/* White copy, clipped to the part of the switch the footer covers. Not interactive. */}
-  <div class="lang-switch lang-switch--copy" aria-hidden="true" inert data-switch-copy>
-    {
-      LANGS.map((l) => (
-        <span class:list={['lang-switch__btn', { 'is-current': l === lang }]}>{ui[l].langShort}</span>
-      ))
-    }
-  </div>
 </div>
 
 <script>
   import '../scripts/lang-switch';
-  import '../scripts/shell/switch-copy';
 </script>

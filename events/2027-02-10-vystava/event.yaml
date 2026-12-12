@@ -1,0 +1,45 @@
+date:
+  cs: 10. 2. – 10. 3. 2027
+  en: 10 Feb – 10 Mar 2027
+strip:
+  cs: 10. 2. – 10. 3. 2027 · výstava katedry grafiky a kresby OU
+  en: 10 Feb – 10 Mar 2027 · exhibition of the Department of Graphics and Drawing, OU
+title:
+  cs: Výstava katedry grafiky a kresby OU
+  en: Exhibition of the Department of Graphics and Drawing, OU
+who: null
+rows:
+  - label:
+      cs: Místo
+      en: Place
+    lines:
+      cs:
+        - Fakulta umění OU (předběžně)
+      en:
+        - Faculty of Fine Arts, OU (provisional)
+  - label:
+      cs: Zastoupení
+      en: Featured
+    lines:
+      cs:
+        - 1 umělec z Grafiky
+        - 1 umělec z Kresby
+        - Lucie Mikušová
+        - Eduard Ovčáček
+        - Eduard Halbrštát
+      en:
+        - 1 artist from Graphics
+        - 1 artist from Drawing
+        - Lucie Mikušová
+        - Eduard Ovčáček
+        - Eduard Halbrštát
+  - label:
+      cs: Z ateliéru
+      en: Atelier
+    lines:
+      cs:
+        - Knížky TFF
+        - Playlist TFF hudebníků z ateliéru
+      en:
+        - TFF books
+        - Playlist by TFF musicians from the atelier

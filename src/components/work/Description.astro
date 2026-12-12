@@ -16,7 +16,7 @@ const langName = originalLang === 'sk' ? t.langSk : t.langCs;
 
 <div class="desc">
   {
-    lang === 'cs' ? (
+    lang === 'cs' || !d.en ? (
       <div class="desc__text" lang={originalLang}>
         {paragraphs(d.original).map((para) => (
           <p>{para}</p>
@@ -25,7 +25,7 @@ const langName = originalLang === 'sk' ? t.langSk : t.langCs;
     ) : (
       <>
         <div class="desc__text">
-          {paragraphs(d.en).map((para) => (
+          {paragraphs(d.en!).map((para) => (
             <p>{para}</p>
           ))}
         </div>

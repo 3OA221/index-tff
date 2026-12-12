@@ -1,6 +1,7 @@
-import type { Project } from './projects';
+import type { WorkImage } from './projects';
 
-export type WorkImage = Project['media']['images'][number];
+/** Width of the thumbnails made at build time (the v0.5 thumbnails were 640 px wide). */
+export const THUMB_WIDTH = 640;
 
 /** Aspect ratio above which an image counts as wide and takes a full row. */
 export const WIDE_RATIO = 1.3;
@@ -19,7 +20,7 @@ export interface PlacedImage {
 export function placeImages(images: WorkImage[]): { grid: boolean; items: PlacedImage[] } {
   if (images.length < 5)
     return { grid: false, items: images.map((image) => ({ image, full: true })) };
-  const isWide = (i: WorkImage) => i.w / i.h > WIDE_RATIO;
+  const isWide = (i: WorkImage) => i.file.width / i.file.height > WIDE_RATIO;
   const items: PlacedImage[] = [];
   for (let i = 0; i < images.length; i++) {
     const image = images[i]!;
