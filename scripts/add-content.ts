@@ -8,7 +8,7 @@
  * track: track.yaml + one audio file  ->  music/<file> and a new entry in music/playlist.yaml
  * book:  book.yaml + its cover image  ->  books/<folder name>/
  * The description is converted to plain text without changing the wording and printed for review.
- * If anything fails, nothing is left behind. Prints a Markdown report (used as the pull request text).
+ * If anything fails, nothing is left behind. Prints a Markdown report (posted as a comment on the commit by the workflow).
  */
 import { execFileSync } from 'node:child_process';
 import {

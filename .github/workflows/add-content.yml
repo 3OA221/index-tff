@@ -1,19 +1,21 @@
-# A folder pushed to incoming/ on a branch (not main) is turned into a work, track or book
-# (scripts/add-content.ts), checked with the full build, committed to the same branch, and a
-# pull request to main is opened. Nothing goes live until someone merges it.
+# A folder pushed to incoming/ on main is turned into a work, track or book
+# (scripts/add-content.ts), checked with the full build and committed to main; the site is then
+# deployed. The result (with the converted description text) or the reason it failed is posted as
+# a comment on the commit that brought the folder, so its author is notified. On failure nothing
+# is published: the folder stays in incoming/ until it is fixed and pushed again.
 name: Add content from incoming/
 
 on:
   push:
-    branches-ignore: [main]
+    branches: [main]
     paths: ['incoming/**']
 
 permissions:
   contents: write
-  pull-requests: write
+  actions: write
 
 concurrency:
-  group: add-content-${{ github.ref }}
+  group: add-content
 
 jobs:
   add:
@@ -40,38 +42,35 @@ jobs:
               { printf '## %s: not added\n```text\n' "$f"; cat "$err"; printf '```\n\n'; } >> "$report"; ok=0
             fi
           done
-          if [ "$ok" = 1 ] && [ "$added" -gt 0 ]; then
-            if ! npm run build > "$err" 2>&1; then
-              { printf '## The site does not build with the new content\n```text\n'; tail -n 40 "$err"; printf '```\n'; } >> "$report"; ok=0
-            fi
+          if [ "$added" -gt 0 ] && ! npm run build > "$err" 2>&1; then
+            { printf '## The site does not build with the new content, so nothing was added\n```text\n'; tail -n 40 "$err"; printf '```\n'; } >> "$report"; ok=0; added=0
           fi
           cat "$report" >> "$GITHUB_STEP_SUMMARY"
           echo "ok=$ok" >> "$GITHUB_OUTPUT"; echo "added=$added" >> "$GITHUB_OUTPUT"
-      - name: Commit the result and open a pull request
-        if: steps.add.outputs.ok == '1' && steps.add.outputs.added != '0'
+      - name: Commit to main and deploy
+        if: steps.add.outputs.added != '0'
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.ref_name }}
         run: |
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-          git add portfolio books music
+          git add portfolio books music incoming
           git commit -qm "Add content from incoming/"
-          git push -q origin "HEAD:$BRANCH"
-          report="$RUNNER_TEMP/report.md"
-          printf '\n---\nPrepared by the "Add content from incoming/" workflow; the data check and the build passed. Read the text and details above, then merge.\n' >> "$report"
-          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$pr" ]; then gh pr comment "$pr" --body-file "$report"
-          elif ! gh pr create --base main --head "$BRANCH" --title "Add content: $BRANCH" --body-file "$report"; then
-            echo "Could not open the pull request (Settings > Actions > General may not allow it). Open it from the branch: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/main...$BRANCH" >> "$GITHUB_STEP_SUMMARY"
-          fi
-      - name: Report the problem
-        if: steps.add.outputs.ok != '1'
+          git pull -q --rebase origin main
+          git push -q origin HEAD:main
+          # A push made with this token does not start other workflows; start the deploy by hand.
+          gh workflow run deploy.yml --ref main
+      - name: Comment on the commit
+        if: always() && steps.add.outputs.ok != ''
         env:
           GH_TOKEN: ${{ github.token }}
-          BRANCH: ${{ github.ref_name }}
         run: |
-          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number // empty')
-          if [ -n "$pr" ]; then gh pr comment "$pr" --body-file "$RUNNER_TEMP/report.md"; fi
-          echo "Nothing was added. The reason is in the summary above; fix the files in incoming/ on this branch and push again."
-          exit 1
+          report="$RUNNER_TEMP/report.md"
+          [ -s "$report" ] || exit 0 # nothing in incoming/ (e.g. a folder was removed)
+          if [ "${{ steps.add.outputs.ok }}" = 1 ]; then
+            printf '\n---\nAdded and published (the site updates in a few minutes). Check the text above; to correct it, edit the files in portfolio/, books/ or music/.\n' >> "$report"
+          else
+            printf '\n---\nNot published. Fix the files in incoming/ and push again; folders added without problems above are already published.\n' >> "$report"
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/commits/$GITHUB_SHA/comments" -F body=@"$report" > /dev/null
+          [ "${{ steps.add.outputs.ok }}" = 1 ]

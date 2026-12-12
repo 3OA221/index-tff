@@ -7,7 +7,7 @@ labels:
 body:
   - type: markdown
     attributes:
-      value: Fill in the details and attach the images and the description below. Someone from the atelier turns this into a pull request (see README, "Adding a work"). Nothing is published until it is merged.
+      value: Fill in the details and attach the images and the description below. Someone from the atelier adds it to the repository (see README, "Adding a work").
   - type: input
     id: title
     attributes:
