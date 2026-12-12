@@ -1465,6 +1465,15 @@ body[data-view='books'] .dock {
   transform: rotateX(90deg);
   background: #ebe8e1 repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
 }
+.b3d--card {
+  --d: 36px;
+  transform: rotateY(-20deg) rotateX(-4deg);
+  transform-origin: 50% 50%;
+}
+.bk__old {
+  color: #8a8a8a;
+  text-decoration: line-through;
+}
 .cv {
   display: block;
   width: 100%;
@@ -1499,9 +1508,9 @@ body[data-view='books'] .dock {
 .bk__card {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  grid-template-columns: minmax(220px, 340px) minmax(0, 1fr);
   gap: clamp(28px, 4vw, 56px);
-  width: min(960px, calc(100vw - 48px));
+  width: min(1120px, calc(100vw - 48px));
   max-height: calc(100vh - 48px);
   overflow: auto;
   padding: clamp(28px, 4vw, 52px);

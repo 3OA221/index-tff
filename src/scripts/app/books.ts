@@ -46,15 +46,18 @@ const ROOM_SVG =
 /* The table: a thick top and four square legs in the same perspective (vanishing point 720, 465); three greys, no outlines. */
 const TABLE_SVG =
   '<svg class="blayer btable" width="1440" height="900" viewBox="0 0 1440 900" aria-hidden="true">' +
-  '<g fill="#7e7c78"><rect x="415.9" y="633.7" width="29.0" height="176.7"/><rect x="995.1" y="633.7" width="29.0" height="176.7"/></g><g fill="#6b6965"><polygon points="340.0,698.0 356.5,687.9 356.5,921.3 340.0,942.0"/><polygon points="1100.0,698.0 1083.5,687.9 1083.5,921.3 1100.0,942.0"/><polygon points="444.9,633.7 453.6,628.4 453.6,799.4 444.9,810.3"/><polygon points="995.1,633.7 986.4,628.4 986.4,799.4 995.1,810.3"/></g><g fill="#7e7c78"><rect x="300" y="698" width="40" height="244"/><rect x="1100" y="698" width="40" height="244"/><rect x="300" y="668" width="840" height="30"/></g><g fill="#8e8c88"><polygon points="300.0,668.0 1140.0,668.0 1024.1,612.0 415.9,612.0"/></g></svg>';
-/* Table positions: centres 160 scene px apart around the table centre, bottoms on one line, about 90 % of the prototype's ~212 px. */
+  '<g fill="#7e7c78"><rect x="415.9" y="633.7" width="29.0" height="176.7"/><rect x="995.1" y="633.7" width="29.0" height="176.7"/></g><g fill="#6b6965"><polygon points="340.0,698.0 356.5,687.9 356.5,921.3 340.0,942.0"/><polygon points="1100.0,698.0 1083.5,687.9 1083.5,921.3 1100.0,942.0"/><polygon points="444.9,633.7 453.6,628.4 453.6,799.4 444.9,810.3"/><polygon points="995.1,633.7 986.4,628.4 986.4,799.4 995.1,810.3"/></g><g fill="#7e7c78"><rect x="300" y="698" width="40" height="244"/><rect x="1100" y="698" width="40" height="244"/><rect x="300" y="668" width="840" height="30"/></g><g fill="#8e8c88"><polygon points="300.0,668.0 1140.0,668.0 978.6,590.0 461.4,590.0"/></g></svg>';
+/* Table positions: centres 148 scene px apart around the table centre, bottoms on one line, about 90 % of the prototype's ~212 px. */
 const CENTRE = 720;
-const STEP = 160;
-const BOTTOM = 678;
+const STEP = 148;
+const BOTTOM = 646;
 const HEIGHT = 190;
 const DEPTH = 20;
 
 /** Centre x of each book on the table, newest (first) on the left. */
+const FACES = (front: string) =>
+  `<span class="bf bf--front">${front}</span><span class="bf bf--back"></span><span class="bf bf--side"></span><span class="bf bf--left"></span><span class="bf bf--top"></span>`;
+
 export const bookX = (n: number) =>
   Array.from({ length: n }, (_, i) => CENTRE + (i - (n - 1) / 2) * STEP);
 
@@ -79,7 +82,7 @@ export function createBooks(env: Env) {
           const w = Math.round((HEIGHT * b.w) / b.h);
           return (
             `<button type="button" class="book" data-book="${n}" style="left:${xs[n]}px;top:${BOTTOM}px;width:${w}px;height:${HEIGHT}px;--d:${DEPTH}px;--i:${n};--edge:${esc(b.edge)}" aria-label="${esc(b.title)}">` +
-            `<span class="b3d"><span class="bf bf--front">${cover(b)}</span><span class="bf bf--back"></span><span class="bf bf--side"></span><span class="bf bf--left"></span><span class="bf bf--top"></span></span></button>`
+            `<span class="b3d">${FACES(cover(b))}</span></button>`
           );
         })
         .join('') +
@@ -131,10 +134,12 @@ export function createBooks(env: Env) {
 
   function cardHTML(n: number): string {
     const b = books[n]!;
-    const row = (k: string, v: string | number) =>
-      `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`;
+    const row = (k: string, v: string | number, cls = '') =>
+      `<div><dt>${esc(k)}</dt><dd${cls ? ` class="${cls}"` : ''}>${esc(v)}</dd></div>`;
     const meta = [
-      b.soldOut ? row(t.bkAvail!, t.bkSold!) : row(t.bkPrice!, b.price ? `${b.price} Kč` : '–'),
+      b.soldOut && !b.price
+        ? row(t.bkAvail!, t.bkSold!)
+        : row(t.bkPrice!, b.price ? `${b.price} Kč` : '–', b.soldOut ? 'bk__old' : ''),
       row(t.bkYear!, b.year),
       row('ISBN', b.isbn),
       row(t.bkPages!, b.pages),
@@ -146,7 +151,7 @@ export function createBooks(env: Env) {
       : link('artmap.cz', b.artmap) + link('E-mail', `mailto:${env.email}`);
     return (
       `<div class="bk__veil" data-bkclose></div><div class="bk__card" role="dialog" aria-modal="true" aria-label="${esc(b.title)}"><button type="button" class="bk__x" data-bkclose aria-label="${esc(t.close!)}">${X_ICON}</button>` +
-      `<div class="bk__cover" style="aspect-ratio:${b.w} / ${b.h};--edge:${esc(b.edge)}">${cover(b)}</div>` +
+      `<div class="bk__cover" style="aspect-ratio:${b.w} / ${b.h};--edge:${esc(b.edge)}"><span class="b3d b3d--card">${FACES(cover(b))}</span></div>` +
       `<div class="bk__info"><div class="bk__top"><p class="bk__kicker">${n + 1}/${books.length}</p><div class="bk__nav"><button type="button" data-bkstep="-1" aria-label="${esc(t.bkPrev!)}">←</button><button type="button" data-bkstep="1" aria-label="${esc(t.bkNext!)}">→</button></div></div>` +
       `<h2 class="bk__title">${esc(b.title)}</h2><p class="bk__auth">${esc(b.authors)}</p>` +
       `<dl class="bk__meta">${meta}</dl><p class="bk__desc">${esc(b.desc)}</p>` +
