@@ -1,0 +1,56 @@
+# Template for a new work. Copy this file next to the images and the description,
+# fill it in, and put the folder into incoming/ (see README, "Adding a work").
+# Text in quotes may contain any characters; keep the indentation (two spaces).
+
+title:                # the original title, never translated: the same text twice
+  cs: "Testovací práce"
+  en: "Testovací práce"
+authors:              # one line per author, as they want to be named
+  - "Jméno Příjmení"
+collaborators: []     # other people, e.g. ["Jméno Příjmení"]
+credits: []           # people with a role, e.g.
+                      #   - name: "Jméno Příjmení"
+                      #     role: { cs: "kamera", en: "camera" }
+year: 2026
+study: 1              # year of study: 1, 2, 3 or 4
+mediums:              # one or more ids from this list (portfolio/mediums.yaml):
+#   interactive    Interaktivní / Interactive
+#   motion         Pohyblivý obraz / Moving image
+#   video-essay    Videoesej / Video essay
+#   glitch         Glitch / Glitch
+#   sound          Zvuk / Sound
+#   publication    Publikace / Publication
+#   zine           Zin / Zine
+#   poster         Plakát / Poster
+#   graphics       Grafika a tisk / Graphics and print
+#   photography    Fotografie / Photography
+#   object         Objekt / Object
+#   textile        Textil / Textile
+#   installation   Instalace / Installation
+#   web            Web / Web
+  - photography
+format:               # what the work is, in a few words
+  cs: "Fotografie, 10 snímků"
+  en: "Photography, 10 images"
+duration: null        # e.g. "4:20" for a video, otherwise null
+descriptionLang: cs   # language of the original description: cs or sk
+socials: []           # handles exactly as the author writes them, e.g.
+                      #   - label: "@handle"
+                      #     url: https://www.instagram.com/handle/
+links: []             # e.g.
+                      #   - label: { cs: "Web", en: "Website" }
+                      #     url: https://example.com/
+images:               # display order; the first is the cover unless "cover" says otherwise.
+                      # Leave the whole "images" field out to use every image in the folder
+                      # in name order (alt texts then stay empty).
+  - file: carousel-samota-01.webp
+    alt:              # what the image shows, written by the author (may stay empty)
+      cs: ""
+      en: ""
+  - file: carousel-samota-02.webp
+    alt: { cs: "", en: "" }
+# cover: obrazek-1.jpg     # optional: the cover, if not the first image
+# preview: preview.webp    # optional: an animated WebP shown on hover
+hasVideo: false       # true for a video work
+videos: []            # YouTube IDs: the part after v= in the link, e.g. ["dQw4w9WgXcQ"]
+consent: false        # set to true only when the author agreed to publish the work
