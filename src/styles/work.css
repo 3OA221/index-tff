@@ -3,23 +3,52 @@
 
 .work-nav {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   gap: 1rem;
   margin-bottom: clamp(32px, 5vw, 80px);
-  font-size: 0.875rem;
-  font-weight: 700;
+}
+.work-nav__back {
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  text-decoration: none;
 }
 .work-nav__pager {
   display: flex;
-  gap: 1.5rem;
+  align-items: center;
+  gap: 16px;
 }
-.work-nav__link {
-  text-decoration: none;
+.work-nav__count {
+  font: 13px/1 var(--f-funkce, 'IBM Plex Mono', ui-monospace, monospace);
+  letter-spacing: 0.02em;
 }
-.work-nav__link:hover,
-.work-nav__link:focus-visible {
-  text-decoration: underline;
-  text-underline-offset: 0.18em;
+.work-nav__pair {
+  display: flex;
+  border: 1px solid var(--ink);
+}
+.work-nav__pair a {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+}
+.work-nav__pair a + a {
+  border-left: 1px solid var(--ink);
+}
+.work-nav__back,
+.work-nav__pair a {
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.work-nav__back:hover,
+.work-nav__pair a:hover {
+  background: var(--ink);
+  color: var(--surface, #fff);
+}
+.work-nav svg {
+  display: block;
 }
 
 .work__layout {
@@ -186,149 +215,123 @@
   border: 0;
 }
 
-.media__preview {
+/* The fake player: a poster with a play button; YouTube loads only on click (an ID) or not at all (no ID yet). */
+.lyt {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  overflow: hidden;
+  cursor: pointer;
+}
+.lyt img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.media__poster {
+  position: relative;
   background: var(--placeholder);
 }
-.media__preview img {
+.media__poster img {
+  display: block;
   width: 100%;
   height: auto;
 }
+.media__play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 4.25rem;
+  height: 3rem;
+  transform: translate(-50%, -50%);
+  border-radius: 27.5% / 37.5%;
+  background: var(--ink);
+}
+.media__play::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-35%, -50%);
+  border-style: solid;
+  border-width: 0.6rem 0 0.6rem 1.05rem;
+  border-color: transparent transparent transparent #fff;
+}
+.lyt:hover .media__play,
+.lyt:focus-visible .media__play {
+  background: #000;
+}
 
-/* ---------- Lightbox ---------- */
+/* ---------- Lightbox (8.7.5) ---------- */
 
-/* Page scroll locked while the lightbox is open. */
 html:has(.lightbox[open]) {
   overflow: hidden;
 }
 .lightbox {
   width: 100vw;
   height: 100vh;
-  height: 100dvh;
   max-width: none;
   max-height: none;
   margin: 0;
   padding: 0;
   border: 0;
   background: transparent;
-  color: #fff;
+  color: #dcdcdc;
   overflow: hidden;
 }
 .lightbox::backdrop {
-  background: rgb(0 0 0 / 0.92);
-  -webkit-backdrop-filter: blur(28px) saturate(1.2);
-  backdrop-filter: blur(28px) saturate(1.2);
+  background: rgb(10 10 10 / 0.95);
 }
 .lightbox :focus-visible {
-  outline-color: #fff;
+  outline-color: #dcdcdc;
 }
 .lightbox__stage {
   position: absolute;
   inset: 0;
   display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
   place-items: center;
-  padding: 4.5rem 4.5rem;
 }
 .lightbox__img {
-  max-width: 100%;
-  max-height: 100%;
+  max-width: calc(100vw - 32px);
+  max-height: calc(100vh - 120px);
   width: auto;
   height: auto;
   object-fit: contain;
 }
-@media (max-width: 640px) {
-  .lightbox__stage {
-    padding: 4.5rem 0.5rem;
-  }
-}
-
 .lightbox__btn {
   position: absolute;
   z-index: 2;
   display: grid;
   place-items: center;
-  width: 3.5rem;
-  height: 3.5rem;
-  margin: 0;
+  width: 62px;
+  height: 42px;
   padding: 0;
   border: 0;
-  background: transparent;
-  color: #fff;
-  opacity: 0.7;
+  background: none;
+  color: inherit;
   cursor: pointer;
 }
-.lightbox__btn:hover,
-.lightbox__btn:focus-visible {
-  opacity: 1;
+.lightbox__btn svg {
+  display: block;
 }
 .lightbox__close {
-  top: 0.5rem;
-  left: 0.5rem;
-}
-.lightbox__newtab {
-  top: 0.5rem;
-  right: 0.5rem;
-}
-.lightbox__prev,
-.lightbox__next {
-  top: 50%;
-  transform: translateY(-50%);
+  top: 8px;
+  right: 8px;
 }
 .lightbox__prev {
-  left: 0.5rem;
+  left: 8px;
+  bottom: 8px;
 }
 .lightbox__next {
-  right: 0.5rem;
+  right: 8px;
+  bottom: 8px;
 }
-@media (max-width: 640px) {
-  .lightbox__prev,
-  .lightbox__next {
-    top: auto;
-    bottom: 0.5rem;
-    transform: none;
-  }
-}
-
-/* Story-style position bar. */
-.lightbox__bar {
+.lightbox__n {
   position: absolute;
-  z-index: 2;
-  top: 0.5rem;
+  bottom: 20px;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  gap: 4px;
-  width: min(34rem, 100% - 14rem);
-  height: 3.5rem;
-}
-@media (max-width: 640px) {
-  .lightbox__bar {
-    width: calc(100% - 8rem);
-  }
-}
-.lightbox__seg {
-  position: relative;
-  flex: 1 1 0;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  cursor: pointer;
-}
-.lightbox__seg::before {
-  content: '';
-  position: absolute;
-  left: 0;
-  right: 0;
-  top: 50%;
-  height: 1px;
-  background: rgb(255 255 255 / 0.3);
-}
-.lightbox__seg.is-filled::before {
-  background: #fff;
-}
-.lightbox__seg.is-current::before {
-  height: 2px;
-  margin-top: -0.5px;
+  font: 13px/1 var(--f-funkce, 'IBM Plex Mono', ui-monospace, monospace);
 }

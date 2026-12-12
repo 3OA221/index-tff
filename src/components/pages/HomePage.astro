@@ -2,10 +2,11 @@
 // The root page: the app shell (8.1–8.6). Views live in the URL hash; the browser modules are in
 // src/scripts/app/. Every work is also here as a <template> (the same markup as /work/NN/), shown in
 // place when a work opens, and as a plain list for visitors without JavaScript.
+import { getCollection } from 'astro:content';
 import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import WorkArticle from '../work/WorkArticle.astro';
-import { studyLabel, ui, type Lang } from '../../i18n/ui';
+import { CONTACT, studyLabel, ui, type Lang } from '../../i18n/ui';
 import { THUMB_WIDTH } from '../../lib/media';
 import { localePath, workPath } from '../../lib/paths';
 import { getMediums, getProjects, type Project } from '../../lib/projects';
@@ -15,7 +16,28 @@ interface Props {
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const [projects, mediums] = await Promise.all([getProjects(), getMediums()]);
+const [projects, mediums, bookEntries] = await Promise.all([getProjects(), getMediums(), getCollection('books')]);
+const text = (v: string | { cs: string; en: string }) => (typeof v === 'string' ? v : v[lang]);
+// Books: newest year first (left on the table); English texts are drafts.
+const books = bookEntries
+  .map((e) => e.data)
+  .sort((a, b) => b.year - a.year)
+  .map((b) => ({
+    title: b.title[lang],
+    authors: b.authors,
+    year: b.year,
+    price: b.price ?? null,
+    soldOut: !!b.soldOut,
+    isbn: b.isbn,
+    pages: b.pages,
+    desc: b.description[lang],
+    credits: b.credits.map((c) => [c.role[lang], text(c.name)]),
+    artmap: b.artmap,
+    cover: b.cover.src,
+    w: b.cover.width,
+    h: b.cover.height,
+    edge: b.edge,
+  }));
 
 type Img = Project['cover'];
 // The same transform as the work page thumbnails (WorkMedia.astro), so Astro writes each file once.
@@ -44,6 +66,8 @@ const works = await Promise.all(
 );
 const data = {
   works,
+  books,
+  email: CONTACT.email,
   mediums: mediums.map((m) => ({ id: m.id, label: m[lang] })),
   t: {
     count: t.count,
@@ -61,6 +85,16 @@ const data = {
     open: t.open,
     close: t.close,
     reset: t.reset,
+    bkPrice: t.bkPrice,
+    bkAvail: t.bkAvail,
+    bkSold: t.bkSold,
+    bkYear: t.bkYear,
+    bkPages: t.bkPages,
+    bkWhere: t.bkWhere,
+    bkCredits: t.bkCredits,
+    bkPrev: t.bkPrev,
+    bkNext: t.bkNext,
+    wall: t.wall,
   },
 };
 
@@ -70,8 +104,6 @@ const views = [
   ['index', t.vIndex],
   ['books', t.vBooks],
 ] as const;
-// shortcut: the books come in Stage 5; until then their button is disabled.
-const built = new Set(['cube', 'room', 'index']);
 const words = [
   ['text', 'text'],
   ['forma', 'forma'],
@@ -91,7 +123,7 @@ const grid = (n: number) => {
       <div class="seg" role="group" aria-label={t.views} data-views>
         {
           views.map(([v, label]) => (
-            <button type="button" data-view={v} aria-pressed="false" disabled={!built.has(v)}>
+            <button type="button" data-view={v} aria-pressed="false">
               {label}
             </button>
           ))
@@ -126,6 +158,20 @@ const grid = (n: number) => {
 
     <section class="view view--index" data-v="index" aria-label={t.vIndex} hidden>
       <p class="run" data-run></p>
+    </section>
+
+    <section class="view view--books" data-v="books" aria-label={t.vBooks} hidden>
+      <div class="bscene" data-bscene></div>
+    </section>
+
+    <section class="view view--secret" data-v="secret" aria-label={t.secret} hidden>
+      <button type="button" class="back" data-secret-back><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</button>
+      <div class="rscene" tabindex="0" role="application" aria-label={t.secret} data-rscene><div class="sroom" data-sroom></div></div>
+      <div class="roomnav">
+        <button type="button" aria-label={t.turnLeft} data-turn="-90">←</button>
+        <span aria-live="polite" data-wall></span>
+        <button type="button" aria-label={t.turnRight} data-turn="90">→</button>
+      </div>
     </section>
 
     <section class="view view--work" data-v="work" hidden></section>
@@ -186,6 +232,7 @@ const grid = (n: number) => {
   </main>
 
   <div class="pop" data-pop hidden></div>
+  <div class="bk" data-bk hidden></div>
   <p class="visually-hidden" aria-live="polite" data-live></p>
   <script type="application/json" data-app set:html={JSON.stringify(data)} />
   {

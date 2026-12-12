@@ -22,22 +22,23 @@ const links = [
   ...p.links.map((l) => ({ label: l.label[lang], url: l.url })),
   ...p.socials.map((s) => ({ label: s.label, url: s.url })),
 ];
+const pad = (n: number) => String(n).padStart(2, '0');
 const showOriginalTitle = p.title.cs !== p.title.en && lang === 'en';
 ---
 
 <article class="work" data-work={p.id}>
     <nav class="work-nav" aria-label={t.projects}>
-      <a class="work-nav__link" href={localePath(lang, '/')} data-wback><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</a>
+      <a class="work-nav__back" href={localePath(lang, '/')} data-wback><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</a>
       <span class="work-nav__pager">
-        <span class="work-nav__count" data-count>{position} / {ordered.length}</span>
-        <a class="work-nav__link" href={localePath(lang, workPath(prev.id))} rel="prev" data-step="-1">
-          <span aria-hidden="true">←&nbsp;</span>
-          {t.previousLabel}
-        </a>
-        <a class="work-nav__link" href={localePath(lang, workPath(next.id))} rel="next" data-step="1">
-          {t.nextLabel}
-          <span aria-hidden="true">&nbsp;→</span>
-        </a>
+        <span class="work-nav__count" aria-live="polite" data-count>{pad(position)} / {pad(ordered.length)}</span>
+        <span class="work-nav__pair">
+          <a href={localePath(lang, workPath(prev.id))} rel="prev" aria-label={t.previousLabel} data-step="-1">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M20 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>
+          </a>
+          <a href={localePath(lang, workPath(next.id))} rel="next" aria-label={t.nextLabel} data-step="1">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"></path></svg>
+          </a>
+        </span>
       </span>
     </nav>
 
@@ -96,3 +97,7 @@ const showOriginalTitle = p.title.cs !== p.title.en && lang === 'en';
     </div>
   {p.images.length > 0 && <Lightbox lang={lang} count={p.images.length} />}
 </article>
+
+<script>
+  import '../../scripts/work-media';
+</script>

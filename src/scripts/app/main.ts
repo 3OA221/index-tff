@@ -1,15 +1,17 @@
 /**
- * The app on the root page (8.1–8.6): views in the hash, the random landing, the cube with its
- * strips, the room, the index, the words and their filter panels, the pop-up, the dock, opening a
+ * The app on the root page (8.1–8.10): views in the hash, the random landing, the cube with its
+ * strips, the room, the index, the books, the secret room, the words and their filter panels, the pop-up, the dock, opening a
  * work in place, the events strip and Esc. Runs on every `astro:page-load` (the language switch
  * swaps the page); everything one run sets up hangs on an AbortController that the next swap aborts.
  */
-import { initLightbox } from '../lightbox';
+import { initWorkMedia } from '../work-media';
 import { playerListOpen } from '../player';
 import { shuffle } from './arrange';
+import { createBooks, type Book } from './books';
 import { createCube } from './cube';
 import { pickLanding, randomCube, type ViewName } from './landing';
 import { createRoom, type RoomRender } from './room';
+import { createSecret } from './secret';
 import { initStrip } from './strip';
 import { createStrips } from './strips';
 
@@ -29,6 +31,8 @@ interface Work {
 }
 interface AppData {
   works: Work[];
+  books: Book[];
+  email: string;
   mediums: { id: string; label: string }[];
   t: Record<string, string> & { subFilter: string[] };
 }
@@ -48,8 +52,6 @@ const collator = new Intl.Collator('cs');
 const X_ICON =
   '<svg class="x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>';
 const LANDING_KEY = 'tff-landing';
-// shortcut: the books and the secret room come in Stage 5; until then their hashes show the cube.
-const BUILT: ViewName[] = ['cube', 'room', 'index', 'work'];
 /** The words sit in one row at the bottom in these views. */
 const BOTTOM_ROW: ViewName[] = ['room', 'index'];
 
@@ -109,6 +111,8 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     year: null as number | null,
     study: null as number | null,
     order: null as Order | null,
+    /** The view the secret room was opened from; its Back and Esc return there. */
+    secretFrom: 'cube' as ViewName,
   };
   let booted = false;
   let opening = false;
@@ -253,6 +257,39 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     open: (id) => openWork(id),
     hover,
     unhover,
+  });
+
+  /* ---------- the books and the secret room ---------- */
+  const books = createBooks({
+    view: $('[data-v="books"]', stage),
+    scene: $('[data-bscene]', stage),
+    card: $('[data-bk]'),
+    signal,
+    reduce,
+    books: data.books,
+    email: data.email,
+    t,
+  });
+  const secret = createSecret({
+    scene: $('[data-rscene]', stage),
+    room: $('[data-sroom]', stage),
+    label: $('[data-wall]', stage),
+    signal,
+    reduce,
+    pool: () => pool(),
+    ratio: (id) => work(id).w / work(id).h,
+    src: (id) => still(id, false),
+    title: (id) => work(id).title,
+    wall: t.wall!,
+    open: (id) => openWork(id),
+    hover,
+    unhover,
+  });
+  const leaveSecret = () => setView(state.secretFrom);
+  on($('[data-secret-back]', stage), 'click', leaveSecret);
+  on($('[data-v="secret"] .roomnav', stage), 'click', (e) => {
+    const b = (e.target as Element).closest<HTMLElement>('[data-turn]');
+    if (b) secret.turn(+b.dataset.turn!);
   });
 
   /* ---------- the index: every title in one running text ---------- */
@@ -546,6 +583,7 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     $('[data-status-text]').textContent = fill(t.count, { n, m: works.length });
     if (state.view === 'index') renderIndex();
     if (state.view === 'room') room.render(roomKind);
+    if (state.view === 'secret') secret.render();
     words();
   }
   function route(): void {
@@ -563,12 +601,13 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     const tpl = document.querySelector<HTMLTemplateElement>(`template[data-work-tpl="${id}"]`);
     if (!tpl) return;
     workView.replaceChildren(tpl.content.cloneNode(true));
-    initLightbox(workView);
+    initWorkMedia(workView);
     // Previous / next and the counter follow the title order (or the index order) within the filters.
     const ids = pool(state.order ?? 'byTitle');
     const list = ids.includes(id) ? ids : ids.concat(id);
     const i = list.indexOf(id);
-    $('[data-count]', workView).textContent = `${i + 1} / ${list.length}`;
+    const pad = (n: number) => String(n).padStart(2, '0');
+    $('[data-count]', workView).textContent = `${pad(i + 1)} / ${pad(list.length)}`;
     $$<HTMLAnchorElement>('[data-step]', workView).forEach((a) => {
       const to = list[(i + +a.dataset.step! + list.length) % list.length]!;
       a.dataset.to = to;
@@ -576,12 +615,16 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     });
   }
   function setView(v: ViewName): void {
-    if (!BUILT.includes(v)) v = 'cube';
     const old = state.view;
     const before = booted && v !== old ? wordRects() : null;
     hidePop();
     closePanel();
     strip.close();
+    books.close();
+    if (v === 'secret' && old !== 'secret' && old !== 'work') {
+      state.secretFrom = old;
+      secret.reset();
+    }
     if (v === 'cube' && booted && old !== 'cube' && old !== 'work') newCube();
     if (v === 'work' && old !== 'work') state.prevView = old;
     state.view = v;
@@ -593,6 +636,7 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
       renderWork();
       document.dispatchEvent(new Event('tff:pause'));
     } else workView.replaceChildren();
+    if (v === 'books' && old !== 'books') books.render();
     if (v !== 'cube') scrollTo({ top: 0 });
     if (v === 'cube') {
       cube.paint();
@@ -680,13 +724,15 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
   on(document, 'keydown', (e) => {
     if (e.key === 'Escape') {
       if (document.querySelector('dialog[open]')) return; // the lightbox closes itself
-      if (playerListOpen()) document.dispatchEvent(new Event('tff:close-list'));
+      if (books.isOpen()) books.close();
+      else if (playerListOpen()) document.dispatchEvent(new Event('tff:close-list'));
       else if (strip.isOpen()) strip.close();
       else if (openWord) {
         const k = openWord;
         closePanel();
         $(`[data-word="${k}"]`).focus();
       } else if (state.view === 'work') leaveWork();
+      else if (state.view === 'secret') leaveSecret();
       unhover();
       return;
     }
@@ -695,11 +741,18 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
       (e.target as Element).closest?.('input, textarea')
     )
       return;
-    if (state.view === 'work' && (e.key === 'ArrowLeft' || e.key === 'ArrowRight')) {
-      const a = $(`[data-step="${e.key === 'ArrowLeft' ? -1 : 1}"]`, workView);
+    const dir = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+    if (books.isOpen()) return dir ? $(`[data-bkstep="${dir}"]`).click() : undefined;
+    if (dir && state.view === 'work') {
+      const a = $(`[data-step="${dir}"]`, workView);
       if (a?.dataset.to) swapWork(a.dataset.to);
+      return;
     }
+    // Typing "tff" anywhere (not in an input) opens the secret room.
+    typed = (typed + e.key.toLowerCase()).slice(-3);
+    if (typed === 'tff' && state.view !== 'secret') setView('secret');
   });
+  let typed = '';
   let resizeT = 0;
   let lastW = innerWidth;
   let lastH = innerHeight;
@@ -713,6 +766,8 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
       unhover();
       lift();
       if (state.view === 'room') room.render('resize');
+      if (state.view === 'secret') secret.render();
+      books.fit();
       if (strips.isOn()) strips.render();
     }, 180);
   });

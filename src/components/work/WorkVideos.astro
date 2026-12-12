@@ -8,27 +8,22 @@ interface Props {
 }
 const { lang, project: p } = Astro.props;
 const t = ui[lang];
-// The project's own cover is the poster: no YouTube image is requested on page load.
-const poster = p.cover.src;
+const label = fmt(t.playVideo, { title: p.title[lang] });
+// The poster is the work's own cover (its animated preview where motion is welcome); YouTube loads only on click.
 ---
 
 {
   p.videos.map((id) => (
     <div class="media__video">
-      <lite-youtube
-        videoid={id}
-        playlabel={fmt(t.playVideo, { title: p.title[lang] })}
-        style={`background-image: url('${poster}')`}
-      >
-        <a class="lyt-playbtn" href={`https://www.youtube.com/watch?v=${id}`} rel="noopener" target="_blank">
-          <span class="lyt-visually-hidden">{fmt(t.playVideo, { title: p.title[lang] })}</span>
-        </a>
-      </lite-youtube>
+      <button type="button" class="lyt" data-yt={id} aria-label={label}>
+        <picture>
+          {p.preview && (
+            <source media="(hover: hover) and (prefers-reduced-motion: no-preference)" srcset={p.preview.src} type="image/webp" />
+          )}
+          <img src={p.cover.src} alt="" draggable="false" />
+        </picture>
+        <span class="media__play" aria-hidden="true" />
+      </button>
     </div>
   ))
 }
-
-<script>
-  import 'lite-youtube-embed/src/lite-yt-embed.css';
-  import 'lite-youtube-embed';
-</script>

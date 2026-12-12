@@ -20,8 +20,8 @@ const thumbs = await Promise.all(
 );
 const hasImages = items.length > 0;
 const hasEmbeds = p.videos.length > 0;
-// A video without an ID yet and no images: its animated preview plays on the page (no play button).
-const showPreview = p.hasVideo && !hasEmbeds && !hasImages && Boolean(p.preview);
+// A video without an ID yet and no images: its preview as a poster with a play button that does nothing yet (as in the prototype).
+const showPreview = p.hasVideo && !hasEmbeds && !hasImages;
 
 // Media column: about 55% of the main column from 1100px, full width below.
 const sizesFull = '(min-width: 1100px) 46vw, (min-width: 900px) 64vw, 100vw';
@@ -63,21 +63,14 @@ const sizesHalf = '(min-width: 1100px) 23vw, (min-width: 900px) 32vw, (min-width
       )}
       {hasEmbeds && hasImages && <WorkVideos lang={lang} project={p} />}
       {showPreview && (
-        <div class="media__preview">
+        <div class="media__poster">
           <picture>
-            <source
-              media="(prefers-reduced-motion: no-preference)"
-              srcset={p.preview!.src}
-              type="image/webp"
-            />
-            <img
-              src={p.cover.src}
-              width={p.cover.width}
-              height={p.cover.height}
-              alt=""
-              decoding="async"
-            />
+            {p.preview && (
+              <source media="(hover: hover) and (prefers-reduced-motion: no-preference)" srcset={p.preview.src} type="image/webp" />
+            )}
+            <img src={p.cover.src} width={p.cover.width} height={p.cover.height} alt="" decoding="async" />
           </picture>
+          <span class="media__play" aria-hidden="true" />
         </div>
       )}
     </div>

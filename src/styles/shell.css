@@ -1354,12 +1354,415 @@ body.opening .strips {
     outline-offset: -4px;
   }
 }
+/* ---------- Books (8.8): the table in the room, in three depths (room, table, books) ---------- */
+.view--books {
+  overflow: hidden;
+  background: #cbcbcb;
+  perspective: 1700px;
+}
+body[data-view='books'] .words,
+body[data-view='books'] .status,
+body[data-view='books'] .dock {
+  display: none;
+}
+.bscene {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 1440px;
+  height: 900px;
+  transform-origin: 50% 62%;
+  transform-style: preserve-3d;
+}
+.blayer {
+  position: absolute;
+  left: 0;
+  top: 0;
+  overflow: visible;
+  transform-style: preserve-3d;
+}
+.broom {
+  transform: translateZ(-300px) scale(1.176);
+  transform-origin: 720px 465px;
+}
+.btable {
+  transform: translateZ(-40px) scale(1.0235);
+  transform-origin: 720px 465px;
+}
+.bbooks {
+  width: 1440px;
+  height: 900px;
+  pointer-events: none;
+}
+.book {
+  position: absolute;
+  transform: translate(-50%, -100%) translateZ(var(--z, 0px));
+  transform-style: preserve-3d;
+  cursor: pointer;
+  pointer-events: auto;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+  animation: book-in 0.8s calc(var(--i) * 90ms + 0.1s) cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+}
+@keyframes book-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, calc(-100% - 60px)) rotateX(24deg);
+  }
+}
+.book:hover,
+.book:focus-visible {
+  --z: 34px;
+  transform: translate(-50%, calc(-100% - 16px)) translateZ(34px);
+}
+.book.is-away {
+  visibility: hidden;
+}
+.b3d {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  transform: rotateY(var(--ry, 0deg)) rotateX(var(--rx, 0deg)) rotateY(-9deg);
+  transform-origin: 50% 100%;
+  transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.bf {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.bf--front {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / 2));
+}
+.bf--back {
+  inset: 0;
+  transform: translateZ(calc(var(--d) / -2)) rotateY(180deg);
+  background: var(--edge);
+}
+.bf--side {
+  top: 0;
+  bottom: 0;
+  left: calc(100% - var(--d) / 2);
+  width: var(--d);
+  transform: rotateY(90deg);
+  background: #ebe8e1 repeating-linear-gradient(90deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+}
+.bf--left {
+  top: 0;
+  bottom: 0;
+  left: calc(var(--d) / -2);
+  width: var(--d);
+  transform: rotateY(-90deg);
+  background: var(--edge);
+}
+.bf--top {
+  left: 0;
+  right: 0;
+  top: calc(var(--d) / -2);
+  height: var(--d);
+  transform: rotateX(90deg);
+  background: #ebe8e1 repeating-linear-gradient(0deg, rgb(0 0 0 / 0.05) 0 1px, transparent 1px 3px);
+}
+.cv {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--edge, #ddd);
+}
+.cv img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+
+/* The book card: the book comes forward, the information beside it. */
+.bk {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  display: grid;
+  place-items: center;
+}
+.bk[hidden] {
+  display: none;
+}
+.bk__veil {
+  position: absolute;
+  inset: 0;
+  background: rgb(220 220 220 / 0.9);
+}
+.bk__card {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(220px, 300px) minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  width: min(960px, calc(100vw - 48px));
+  max-height: calc(100vh - 48px);
+  overflow: auto;
+  padding: clamp(28px, 4vw, 52px);
+  background: var(--paper);
+  border: 1px solid var(--ink);
+}
+.bk__cover {
+  position: sticky;
+  top: 0;
+  align-self: start;
+  width: 100%;
+  perspective: 900px;
+}
+.bk__x {
+  position: absolute;
+  top: 0;
+  right: 0;
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.bk__x:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+.bk__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-right: 40px;
+}
+.bk__kicker {
+  font: 12px/1 var(--f-funkce);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.bk__nav {
+  display: flex;
+}
+.bk__nav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  font-size: 18px;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.bk__nav button + button {
+  border-left: 0;
+}
+.bk__nav button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bk__title {
+  margin-top: 18px;
+  font: 700 clamp(26px, 3vw, 38px) / 1.05 var(--f-forma);
+  letter-spacing: -0.01em;
+}
+.bk__auth {
+  margin-top: 8px;
+  font-size: 16px;
+}
+.bk__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 32px;
+  margin-top: 22px;
+  padding: 14px 0;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+}
+.bk__meta dt,
+.bk__credits dt {
+  margin-bottom: 6px;
+  font: 11px/1 var(--f-funkce);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+.bk__meta dd {
+  font-size: 15px;
+  font-weight: 600;
+}
+.bk__desc {
+  margin-top: 20px;
+  max-width: 36em;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.bk__h {
+  margin-top: 26px;
+  font: 11px/1 var(--f-funkce);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--ink);
+}
+.bk__where {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  list-style: none;
+}
+.bk__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 16px;
+  border: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.bk__btn:hover,
+.bk__btn:focus-visible {
+  background: var(--ink);
+  color: var(--paper);
+}
+.bk__credits {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 14px 24px;
+  margin-top: 12px;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.bk__credits dt {
+  margin-bottom: 4px;
+}
+.bk__desc,
+.bk__credits,
+.bk__meta,
+.bk__title,
+.bk__auth {
+  -webkit-user-select: text;
+  user-select: text;
+}
+@media (max-width: 759px) {
+  .bk__card {
+    grid-template-columns: 1fr;
+  }
+  .bk__cover {
+    position: static;
+    max-width: 240px;
+  }
+}
+
+/* ---------- Secret room (8.9): inside the cube; type "tff" or open #secret ---------- */
+body[data-view='secret'] .top,
+body[data-view='secret'] .langs,
+body[data-view='secret'] .words,
+body[data-view='secret'] .status,
+body[data-view='secret'] .dock,
+body[data-view='secret'] .none {
+  display: none;
+}
+.view--secret {
+  background: #b9b9b9;
+}
+.back {
+  position: absolute;
+  left: var(--m);
+  top: 28px;
+  z-index: 22;
+  padding: 3px 8px;
+  border-bottom: 1px solid var(--ink);
+  font-size: 13px;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.rscene {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+.sroom {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+}
+.wall {
+  position: absolute;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  align-items: center;
+  backface-visibility: hidden;
+}
+.wall button {
+  background: var(--paper);
+  box-shadow: 0 22px 40px rgb(0 0 0 / 0.3);
+  cursor: pointer;
+}
+.wall img {
+  display: block;
+  pointer-events: none;
+}
+.plane {
+  position: absolute;
+  backface-visibility: hidden;
+}
+.roomnav {
+  position: absolute;
+  left: 50%;
+  bottom: 20px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+.roomnav button {
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  font-size: 18px;
+  line-height: 1;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.roomnav span {
+  min-width: 110px;
+  text-align: center;
+  font: 13px/1 var(--f-funkce);
+}
+.back:hover,
+.roomnav button:hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+
 @media (prefers-reduced-motion: reduce) {
   .slab {
     transition: none;
     animation: none;
   }
   .strips {
+    transition: none;
+  }
+  .book,
+  .b3d {
+    animation: none;
     transition: none;
   }
 }
