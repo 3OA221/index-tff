@@ -1,50 +1,65 @@
-/* Base styles. Values from the spec, section 7. */
+/* Base styles. Values from the v0.6 prototype (css/style.css). */
+
+/* The page colour is one registered colour, so it can fade (grey to white when a work opens). */
+@property --surface {
+  syntax: '<color>';
+  inherits: true;
+  initial-value: #dcdcdc;
+}
+@property --strip-h {
+  syntax: '<length>';
+  inherits: true;
+  initial-value: 34px;
+}
 
 :root {
-  --ink: #202020;
-  --surface-rest: #dcdcdc;
+  color-scheme: light;
   --surface: #dcdcdc;
+  --paper: #f1f0ee;
+  --ink: #202020;
   --muted: #5a5a5a;
   --muted-on-ink: #b4b4b4;
   --placeholder: #cbcbcb;
-
-  --font-sans: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-text: Newsreader, Georgia, 'Times New Roman', serif;
-  --font-forma: 'Space Grotesk', Inter, system-ui, sans-serif;
-  --font-funkce: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
-
-  --margin: clamp(20px, 3vw, 48px);
-  --section-gap: clamp(64px, 8vw, 128px);
+  --strip: #0a0a0a;
+  --strip-h: 34px;
   --line: 1px solid var(--ink);
-
-  color-scheme: light;
-  background: var(--surface);
-}
-/* Work pages are white. */
-:root[data-page='work'] {
-  --surface: #fff;
-  --placeholder: #ededed;
+  --m: clamp(16px, 3vw, 48px);
+  --f-ui: Inter, system-ui, sans-serif;
+  --f-text: Newsreader, Georgia, serif;
+  --f-forma: 'Space Grotesk', system-ui, sans-serif;
+  --f-funkce: 'IBM Plex Mono', ui-monospace, monospace;
+  --wb: clamp(34px, 4.2vw, 62px);
 }
 
 *,
 *::before,
 *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
 }
 
 html {
+  background: var(--surface);
+  scroll-behavior: smooth;
+  overflow-x: clip;
+  transition: --surface 0.7s ease;
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
 }
+/* A work (in the app or as its own page) is white. */
+html[data-view='work'],
+html[data-page='work'] {
+  --surface: #fff;
+  --placeholder: #ededed;
+}
 
 body {
-  margin: 0;
   min-height: 100vh;
-  background: transparent;
+  background: var(--surface);
   color: var(--ink);
-  font-family: var(--font-sans);
-  font-weight: 400;
-  line-height: 1.5;
+  font: 14px/1.5 var(--f-ui);
+  transition: --strip-h 0.5s cubic-bezier(0.6, 0, 0.2, 1);
 }
 
 [hidden] {
@@ -56,28 +71,62 @@ input {
   font: inherit;
   color: inherit;
 }
-
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
 img {
   display: block;
   max-width: 100%;
   height: auto;
 }
-
 a {
   color: inherit;
 }
+ul {
+  list-style: none;
+}
 
-/* Focus ring: 2px, 3px outside the element. Ink on the light page; light
-   variants are set for dark areas (footer, lightbox; the logo uses its own colour). */
+/* Focus ring: 2 px, 3 px outside. Ink on the light page; light in dark areas (set there). */
 :focus-visible {
   outline: 2px solid var(--ink);
   outline-offset: 3px;
 }
 
+/* The thin drawn × of every close button. */
+.x {
+  display: block;
+  pointer-events: none;
+}
+
+/* Text is selectable only in descriptions, book card texts, the footer and inputs. */
+body {
+  -webkit-user-select: none;
+  user-select: none;
+}
+.desc,
+.desc *,
+input,
+textarea,
+.foot,
+.foot * {
+  -webkit-user-select: text;
+  user-select: text;
+}
+::selection {
+  background: var(--ink);
+  color: var(--surface);
+}
+.foot ::selection {
+  background: var(--surface);
+  color: var(--ink);
+}
+
 /* Skip link: hidden until focused. */
 .skip-link {
   position: absolute;
-  left: var(--margin);
+  left: var(--m);
   top: 0;
   z-index: 100;
   padding: 0.6rem 0.9rem;
@@ -90,7 +139,7 @@ a {
 }
 .skip-link:focus,
 .skip-link:focus-visible {
-  transform: translateY(8px);
+  transform: translateY(calc(var(--strip-h) + 8px));
 }
 
 .visually-hidden {
@@ -106,13 +155,67 @@ a {
   border: 0;
 }
 
-/* Page frame (interim, Stage 2): one column. */
-.frame {
-  padding: var(--margin) var(--margin) var(--section-gap);
+/* Buttons in one frame (view switch, dock, language switch, pager): 40 px, 1 px lines, 13 px bold. */
+.seg {
+  display: flex;
+  border: 1px solid var(--ink);
+  background: var(--surface);
 }
-.frame__side {
-  margin-bottom: var(--margin);
+.seg > button,
+.seg > a {
+  display: grid;
+  place-items: center;
+  min-width: 40px;
+  height: 40px;
+  padding: 0 14px;
+  border-right: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  text-decoration: none;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+.seg > :last-child {
+  border-right: 0;
+}
+.seg > [aria-pressed='true'],
+.seg > [aria-current='page'] {
+  background: var(--ink);
+  color: var(--surface);
+}
+/* Hover inverts; a pressed button does not invert again. */
+.seg > :not([aria-pressed='true'], [aria-current='page'], :disabled):hover {
+  background: var(--ink);
+  color: var(--surface);
+}
+.seg > :disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.seg--icons > button {
+  padding: 0;
+  width: 40px;
+}
+.seg svg {
+  display: block;
+}
+
+/* Page frame of the pages outside the app (work pages, 404). */
+.frame {
+  padding: 28px var(--m) 110px;
 }
 .frame__main:focus {
   outline: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+    transition: none;
+  }
+  body {
+    transition: none;
+  }
 }

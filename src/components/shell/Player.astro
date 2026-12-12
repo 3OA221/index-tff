@@ -1,0 +1,34 @@
+---
+// Music player (8.10). Persisted across the language switch (transition:persist), so the music
+// keeps playing; src/scripts/player.ts builds it and relabels it after each navigation.
+import { getCollection } from 'astro:content';
+import { LANGS, ui, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const audio = import.meta.glob<string>('/music/*.{mp3,ogg,m4a}', { query: '?url', import: 'default', eager: true });
+const tracks = (await getCollection('tracks')).map(({ data: t }) => ({
+  title: t.title,
+  artist: t.artist,
+  src: t.file && t.consent ? (audio[`/music/${t.file}`] ?? null) : null,
+  spotify: t.spotify ?? null,
+  soundcloud: t.soundcloud ?? null,
+  duration: t.duration,
+}));
+const keys = ['pTitle', 'pTracks', 'pPlay', 'pPause', 'pPrev', 'pNext', 'pShuffle', 'pOpen', 'pClose', 'pSpotify', 'pSoundcloud'] as const;
+const labels = Object.fromEntries(LANGS.map((l) => [l, Object.fromEntries(keys.map((k) => [k, ui[l][k]]))]));
+---
+
+{
+  tracks.length > 0 && (
+    <div class="pl" role="region" aria-label={ui[lang].pTitle} transition:persist="player" data-player hidden>
+      <script type="application/json" data-player-data set:html={JSON.stringify({ labels, tracks })} />
+    </div>
+  )
+}
+
+<script>
+  import '../../scripts/player';
+</script>

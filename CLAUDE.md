@@ -6,7 +6,11 @@ Rules and context for every session working on this repository (v0.6). Sections 
 
 Keep this list current at the end of every stage (where things live).
 
-- Status: Stages 1 and 2 done. The live root page is an interim plain list of works (`src/components/pages/HomePage.astro`) until Stage 3.
+- Status: Stages 1–3 done. Report: `docs/v0.6-stage-3-report.md` (the other files in `docs/` are v0.5 reports).
+- App root page `src/components/pages/HomePage.astro`: the shell markup, the data as JSON (`[data-app]`), one `<template data-work-tpl>` per work (the work article, shown in place on `#work-NN`), a `<noscript>` list. Browser modules in `src/scripts/app/`: `main.ts` (state, filters, words and panels, pop-up, dock, views and hash, opening a work, Esc order; set up on every `astro:page-load`, torn down through an AbortController), `cube.ts`, `quat.ts`, `strip.ts` (events strip), `landing.ts` (weights; `node scripts/test-landing.ts`). Room, index, books, secret room and the image strips are not built yet: their buttons are disabled and their hashes show the cube (marked `shortcut:`).
+- Shell: `src/components/shell/` (`Strip.astro`, `Player.astro` with `transition:persist="player"`, `Footer.astro`), `src/components/LangSwitch.astro`; styles `src/styles/global.css` (variables, `--surface` and `--strip-h` registered so they transition) and `src/styles/shell.css`. `ClientRouter` only on the app pages (`kind="app"` in `Base.astro`). Layout selectors use `body[data-view]`; `html[data-view='work']` only turns the surface white (set at the click, before the burst).
+- The app keeps the language links' hash on the current view (`route()` in `main.ts`), because the router reads the link before other click handlers run. `src/scripts/player.ts` exports `playerListOpen()` and listens for `tff:pause` / `tff:close-list`.
+- UnoCSS `blocklist` in `uno.config.ts`: shell class names it would read as utilities (`pl` = padding-left).
 - Astro static site, TypeScript strict, UnoCSS (`presetWind4`). No UI framework.
 - `SITE` and `BASE` live only in `astro.config.mjs` (exported; `scripts/check-links.ts` imports them). Every internal link and asset path goes through `withBase()` / `localePath()` in `src/lib/paths.ts`; never write the base path or `/en` by hand.
 - Version label: `SITE_VERSION` in `src/config/site.ts`. Build identifier: `BUILD_ID` in `src/lib/build.ts` (UTC `YYYYMMDD.HHMM.<short commit>`). Footer string `draftVersion` in `src/i18n/ui.ts`.
@@ -20,7 +24,7 @@ Keep this list current at the end of every stage (where things live).
 - Images: originals are served unprocessed (`image.file.src`); thumbnails `THUMB_WIDTH` 640 px via `getImage()` (`src/lib/media.ts`, `WorkMedia.astro`). Previews pass through unprocessed (still animated). The v0.5 `*-thumb.webp` files were removed.
 - Playlist tracks without a file are placeholders (`consent: false`); validation requires `consent: true` only for a track with an audio file.
 - `npm run build` = `scripts/validate-data.ts` (7.6; takes an optional root folder, used for the broken-copy test) + `astro build` + `scripts/check-links.ts` (internal links, fragments, a Czech and English page for every work folder).
-- Still from v0.5, to be replaced: work page `src/components/pages/WorkPage.astro` + `src/components/work/` + `src/styles/work.css` (Stage 5 ports the v0.6 version), lightbox `src/scripts/lightbox.ts`, `lite-youtube-embed` in `WorkVideos.astro`, footer `src/components/shell/Footer.astro` and `LangSwitch.astro` with interim styles in `src/styles/shell.css` (Stage 3). Base layout `src/layouts/Base.astro` (`kind` sets `data-page`; work pages are white).
+- Still from v0.5, to be replaced in Stage 5: the work article `src/components/work/WorkArticle.astro` (wrapped by `src/components/pages/WorkPage.astro` for `/work/NN/`) + `src/components/work/` + `src/styles/work.css`, lightbox `src/scripts/lightbox.ts` (`initLightbox(root)`), `lite-youtube-embed` in `WorkVideos.astro`. Base layout `src/layouts/Base.astro` (`kind` = app / work / other sets `data-page`; work pages are white).
 - Live site: `https://3oa221.github.io/index-tff/`. Every push to `main` deploys it (`.github/workflows/deploy.yml`); CI (`ci.yml`) runs check and build on pushes to `main` and on pull requests.
 
 ## 2. Rules from the user

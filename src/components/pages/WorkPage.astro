@@ -1,101 +1,17 @@
 ---
-import '../../styles/work.css';
 import Base from '../../layouts/Base.astro';
-import Description from '../work/Description.astro';
-import Lightbox from '../work/Lightbox.astro';
-import WorkMedia from '../work/WorkMedia.astro';
-import { studyLabel, ui, type Lang } from '../../i18n/ui';
-import { localePath, workPath } from '../../lib/paths';
-import { getMediums, getProjects, mediumLabels, neighbours, workTitle, type Project } from '../../lib/projects';
+import WorkArticle from '../work/WorkArticle.astro';
+import type { Lang } from '../../i18n/ui';
+import { workPath } from '../../lib/paths';
+import { workTitle, type Project } from '../../lib/projects';
 
 interface Props {
   lang: Lang;
   project: Project;
 }
-const { lang, project: p } = Astro.props;
-const t = ui[lang];
-const [ordered, mediums] = await Promise.all([getProjects(), getMediums()]);
-const { prev, next } = neighbours(ordered, p.id);
-const position = ordered.findIndex((x) => x.id === p.id) + 1;
-
-const people = [...p.collaborators, ...p.credits].map((c) => (c.role ? `${c.name} (${c.role[lang]})` : c.name));
-const links = [
-  ...p.links.map((l) => ({ label: l.label[lang], url: l.url })),
-  ...p.socials.map((s) => ({ label: s.label, url: s.url })),
-];
-const showOriginalTitle = p.title.cs !== p.title.en && lang === 'en';
+const { lang, project } = Astro.props;
 ---
 
-<Base lang={lang} title={workTitle(p)} path={workPath(p.id)} kind="work">
-  <article class="work">
-    <nav class="work-nav" aria-label={t.projects}>
-      <a class="work-nav__link" href={localePath(lang, '/')}><span aria-hidden="true">←&nbsp;</span>{t.backLabel}</a>
-      <span class="work-nav__pager">
-        <span class="work-nav__count">{position} / {ordered.length}</span>
-        <a class="work-nav__link" href={localePath(lang, workPath(prev.id))} rel="prev">
-          <span aria-hidden="true">←&nbsp;</span>
-          {t.previousLabel}
-        </a>
-        <a class="work-nav__link" href={localePath(lang, workPath(next.id))} rel="next">
-          {t.nextLabel}
-          <span aria-hidden="true">&nbsp;→</span>
-        </a>
-      </span>
-    </nav>
-
-    <div class="work__layout">
-      <div class="work__info">
-        <h1 class="work__title">{p.title[lang]}</h1>
-        {showOriginalTitle && <p class="work__original-title">{p.title.cs}</p>}
-
-        <dl class="work__meta">
-          <dt>{p.authors.length > 1 ? t.authorMany : t.authorOne}</dt>
-          <dd>{p.authors.join(', ')}</dd>
-          {
-            people.length > 0 && (
-              <>
-                <dt>{t.collaboration}</dt>
-                <dd>{people.join(', ')}</dd>
-              </>
-            )
-          }
-          <dt>{t.year}</dt>
-          <dd>{p.year}</dd>
-          <dt>{t.studyYear}</dt>
-          <dd>{studyLabel(lang, p.study)}</dd>
-          <dt>{t.medium}</dt>
-          <dd>{mediumLabels(p, mediums, lang).join(', ')}</dd>
-          <dt>{t.format}</dt>
-          <dd>{p.format[lang]}</dd>
-          {
-            p.duration && (
-              <>
-                <dt>{t.duration}</dt>
-                <dd>{p.duration}</dd>
-              </>
-            )
-          }
-        </dl>
-
-        <Description lang={lang} project={p} />
-
-        {
-          links.length > 0 && (
-            <ul class="work__links">
-              {links.map((l) => (
-                <li>
-                  <a class="work__link" href={l.url} target="_blank" rel="noopener">
-                    {l.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          )
-        }
-      </div>
-
-      <WorkMedia lang={lang} project={p} />
-    </div>
-  </article>
-  {p.images.length > 0 && <Lightbox lang={lang} count={p.images.length} />}
+<Base lang={lang} title={workTitle(project)} path={workPath(project.id)} kind="work">
+  <WorkArticle lang={lang} project={project} />
 </Base>

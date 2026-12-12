@@ -3,11 +3,18 @@
  * buttons and the Left / Right keys wrap around; clicking the backdrop closes;
  * Escape closes (native). Focus returns to the image that opened it.
  */
-const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox]');
-const openers = [...document.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')];
-if (dialog && openers.length) init(dialog, openers);
+/** Set up the lightbox of one work article (the page's, or one the app has just shown). */
+export function initLightbox(root: ParentNode): void {
+  const dialog = root.querySelector<HTMLDialogElement>('[data-lightbox]');
+  const openers = [...root.querySelectorAll<HTMLButtonElement>('[data-lightbox-index]')];
+  if (dialog && openers.length && !dialog.dataset.ready) init(dialog, openers);
+}
+
+// A work page: its one article. In the app the work view calls initLightbox itself.
+if (!document.querySelector('[data-stage]')) initLightbox(document);
 
 function init(dialog: HTMLDialogElement, openers: HTMLButtonElement[]): void {
+  dialog.dataset.ready = '1';
   const q = <T extends Element>(sel: string) => dialog.querySelector<T>(sel);
   const img = q<HTMLImageElement>('[data-lightbox-img]')!;
   const stage = q<HTMLElement>('[data-lightbox-stage]')!;
@@ -67,5 +74,3 @@ function init(dialog: HTMLDialogElement, openers: HTMLButtonElement[]): void {
     opener?.focus();
   });
 }
-
-export {};

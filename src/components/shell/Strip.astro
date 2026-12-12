@@ -1,0 +1,71 @@
+---
+// Events strip (8.1.1): one endless loop of the events; each item opens its pop-up.
+// The loop and the pop-ups are run by src/scripts/app/strip.ts; without it, the first set stands still.
+import { getImage } from 'astro:assets';
+import { getCollection } from 'astro:content';
+import { ui, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = ui[lang];
+const events = await Promise.all(
+  (await getCollection('events')).map(async ({ id, data }) => ({
+    id,
+    ...data,
+    posterSrc: data.poster ? (await getImage({ src: data.poster, width: 248, format: 'webp' })).src : null,
+  })),
+);
+const x = '<svg class="x" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13" fill="none" stroke="currentColor" stroke-width="1.1"/></svg>';
+---
+
+{
+  events.length > 0 && (
+    <>
+      <div class="strip" role="region" aria-label={t.announcements} data-strip>
+        <div class="strip__in">
+          <div class="strip__track" data-strip-track>
+            <div class="strip__set">
+              {events.map((e) => (
+                <span class="strip__item">
+                  <button type="button" class="strip__text" data-event={e.id} aria-expanded="false" aria-controls={`evt-${e.id}`}>
+                    {e.strip[lang]}
+                  </button>
+                  <span class="strip__plus" aria-hidden="true" />
+                </span>
+              ))}
+            </div>
+          </div>
+          <button type="button" class="strip__close" aria-label={t.stripClose} title={t.stripClose} data-strip-close set:html={x} />
+        </div>
+      </div>
+      {events.map((e) => (
+        <div class:list={['evt', { 'has-poster': e.posterSrc }]} id={`evt-${e.id}`} role="dialog" aria-label={e.title[lang]} data-evt hidden>
+          {e.posterSrc && (
+            <div class="evt__poster">
+              <img src={e.posterSrc} alt="" loading="lazy" />
+            </div>
+          )}
+          <div class="evt__body">
+            <div class="erow ehead">
+              <div class="edate">{e.date[lang]}</div>
+              <div class="etitle">{e.title[lang]}</div>
+              {e.who && <div class="ewho">{e.who[lang]}</div>}
+            </div>
+            {e.rows.map((r) => (
+              <div class="erow">
+                <b class="ek">{r.label[lang]}</b>
+                <div class="ev">
+                  {r.lines[lang].map((l) => (
+                    <div>{l}</div>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ))}
+    </>
+  )
+}

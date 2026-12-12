@@ -1,53 +1,193 @@
 ---
-// Interim root page (Stage 2): a plain list of all works until the cube (Stage 3).
+// The root page: the app shell (8.1–8.6). Views live in the URL hash; the browser modules are in
+// src/scripts/app/. Every work is also here as a <template> (the same markup as /work/NN/), shown in
+// place when a work opens, and as a plain list for visitors without JavaScript.
+import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { ui, type Lang } from '../../i18n/ui';
+import WorkArticle from '../work/WorkArticle.astro';
+import { studyLabel, ui, type Lang } from '../../i18n/ui';
+import { THUMB_WIDTH } from '../../lib/media';
 import { localePath, workPath } from '../../lib/paths';
-import { getProjects } from '../../lib/projects';
+import { getMediums, getProjects } from '../../lib/projects';
 
 interface Props {
   lang: Lang;
 }
 const { lang } = Astro.props;
 const t = ui[lang];
-const projects = await getProjects();
+const [projects, mediums] = await Promise.all([getProjects(), getMediums()]);
+
+const works = await Promise.all(
+  projects.map(async (p) => ({
+    id: p.id,
+    title: p.title[lang],
+    authors: p.authors,
+    year: p.year,
+    study: p.study,
+    mediums: p.mediums,
+    thumb:
+      p.cover.width > THUMB_WIDTH
+        ? (await getImage({ src: p.cover, width: THUMB_WIDTH, format: 'webp' })).src
+        : p.cover.src,
+    big: p.cover.src,
+    preview: p.preview?.src ?? null,
+  })),
+);
+const data = {
+  works,
+  mediums: mediums.map((m) => ({ id: m.id, label: m[lang] })),
+  t: {
+    count: t.count,
+    search: t.search,
+    name: t.name,
+    order: t.order,
+    byTitle: t.byTitle,
+    byName: t.byName,
+    byYear: t.byYear,
+    medium: t.medium,
+    year: t.year,
+    studyYear: t.studyYear,
+    study: t.study,
+    subFilter: t.subFilter,
+    open: t.open,
+    close: t.close,
+    reset: t.reset,
+  },
+};
+
+const views = [
+  ['cube', t.vCube],
+  ['room', t.vRoom],
+  ['index', t.vIndex],
+  ['books', t.vBooks],
+] as const;
+// shortcut: the room, the index and the books come in Stages 4 and 5; until then their buttons are disabled.
+const built = new Set(['cube']);
+const words = [
+  ['text', 'text'],
+  ['forma', 'forma'],
+  ['funkce', 'funkce'],
+] as const;
+const grid = (n: number) => {
+  const step = n === 1 ? 14 : n === 2 ? 10 : 6.5;
+  const size = n === 1 ? 14 : n === 2 ? 8 : 5;
+  const start = n === 1 ? 5 : 3;
+  return Array.from({ length: n * n }, (_, i) => `<rect x="${start + (i % n) * step}" y="${start + Math.floor(i / n) * step}" width="${size}" height="${size}"/>`).join('');
+};
 ---
 
-<Base lang={lang} path="/" kind="landing" redirectSavedLang={lang === 'cs'}>
-  <h1 class="home__title">text forma funkce</h1>
-  {t.about.map((para) => <p class="home__about">{para}</p>)}
-  <h2 class="home__heading">{t.projects}</h2>
-  <ul class="home__list">
-    {
-      projects.map((p) => (
-        <li>
-          <a href={localePath(lang, workPath(p.id))}>{p.title[lang]}</a> <span>{p.authors.join(', ')}</span>
-        </li>
-      ))
-    }
-  </ul>
+<Base lang={lang} path="/" kind="app" redirectSavedLang={lang === 'cs'}>
+  <main class="stage" id="main" tabindex="-1" data-stage>
+    <div class="top">
+      <div class="seg" role="group" aria-label={t.views} data-views>
+        {
+          views.map(([v, label]) => (
+            <button type="button" data-view={v} aria-pressed="false" disabled={!built.has(v)}>
+              {label}
+            </button>
+          ))
+        }
+      </div>
+    </div>
+
+    <div class="words" data-words>
+      {
+        words.map(([k, word], i) => (
+          <div class={`word word--${k}`}>
+            <button type="button" data-word={k} aria-expanded="false" aria-controls="panel">
+              <span class="word__big">{word}</span>
+              <span class="word__sub">{t.subFilter[i]}</span>
+            </button>
+          </div>
+        ))
+      }
+      <div class="panel" id="panel" data-panel hidden></div>
+    </div>
+
+    <section class="view view--cube" data-v="cube" aria-label={t.vCube} hidden>
+      <div class="drag" tabindex="0" role="application" aria-label={t.vCube} data-drag>
+        <div class="cube" data-cube></div>
+      </div>
+    </section>
+
+    <section class="view view--work" data-v="work" hidden></section>
+
+    <div class="dock">
+      <div class="seg seg--icons" role="group" aria-label={t.grid} data-density>
+        {
+          [1, 2, 3].map((n) => (
+            <button type="button" data-d={n} aria-pressed="false" aria-label={`${n} × ${n}`} title={`${n} × ${n}`}>
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true">
+                <g fill="currentColor" set:html={grid(n)} />
+              </svg>
+            </button>
+          ))
+        }
+      </div>
+      <div class="seg seg--icons" role="group" aria-label={t.fit} data-fits>
+        <button type="button" data-fit="crop" aria-pressed="false" aria-label={t.crop} title={t.crop}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+            ><rect x="3" y="3" width="18" height="18" fill="currentColor"></rect></svg
+          >
+        </button>
+        <button type="button" data-fit="whole" aria-pressed="false" aria-label={t.whole} title={t.whole}>
+          <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"
+            ><rect x="3.5" y="3.5" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6"
+            ></rect><rect x="7" y="9" width="10" height="6" fill="currentColor"></rect></svg
+          >
+        </button>
+      </div>
+    </div>
+
+    <p class="none" data-none hidden>{t.nothingFound}</p>
+    <div class="status" data-status hidden>
+      <span data-status-text></span><button type="button" data-reset>{t.reset}</button>
+    </div>
+
+    <noscript>
+      <ul class="nojs">
+        {
+          projects.map((p) => (
+            <li>
+              <a href={localePath(lang, workPath(p.id))}>{p.title[lang]}</a> {p.authors.join(', ')},{' '}
+              {p.year}, {studyLabel(lang, p.study)}
+            </li>
+          ))
+        }
+      </ul>
+    </noscript>
+  </main>
+
+  <div class="pop" data-pop hidden></div>
+  <p class="visually-hidden" aria-live="polite" data-live></p>
+  <script type="application/json" data-app set:html={JSON.stringify(data)} />
+  {
+    projects.map((p) => (
+      <template data-work-tpl={p.id}>
+        <WorkArticle lang={lang} project={p} />
+      </template>
+    ))
+  }
 </Base>
 
-<style>
-  .home__title {
-    font: italic 700 clamp(34px, 4.2vw, 62px) / 1.1 var(--font-text);
-    margin: 0 0 1.5rem;
+<style is:global>
+  /* Without JavaScript: the plain list of works instead of the views. */
+  html:not(.js) .stage {
+    height: auto;
+    min-height: 0;
+    overflow: visible;
   }
-  .home__about {
-    max-width: 40em;
-    margin: 0 0 1em;
+  html:not(.js) .top,
+  html:not(.js) .words,
+  html:not(.js) .dock {
+    display: none;
   }
-  .home__heading {
-    font-size: 1rem;
-    margin: 3rem 0 1rem;
-  }
-  .home__list {
-    list-style: none;
-    padding: 0;
-    font: 400 clamp(24px, 2.4vw, 36px) / 1.3 var(--font-text);
-  }
-  .home__list span {
-    font: 400 0.875rem var(--font-sans);
-    color: var(--muted);
+  .nojs {
+    padding: 48px var(--m) 160px;
+    font: 400 clamp(24px, 2.4vw, 36px) / 1.3 var(--f-text);
   }
 </style>
+
+<script>
+  import '../../scripts/app/main';
+</script>

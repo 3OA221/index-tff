@@ -7,19 +7,24 @@ import '@fontsource/newsreader/latin-400.css';
 import '@fontsource/newsreader/latin-ext-400.css';
 import '@fontsource/newsreader/latin-700-italic.css';
 import '@fontsource/newsreader/latin-ext-700-italic.css';
+import '@fontsource/space-grotesk/latin-400.css';
+import '@fontsource/space-grotesk/latin-ext-400.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/space-grotesk/latin-ext-700.css';
+import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/ibm-plex-mono/latin-ext-400.css';
 import '@fontsource/ibm-plex-mono/latin-700.css';
 import '@fontsource/ibm-plex-mono/latin-ext-700.css';
 import interLatin400 from '@fontsource/inter/files/inter-latin-400-normal.woff2?url';
 import interLatinExt400 from '@fontsource/inter/files/inter-latin-ext-400-normal.woff2?url';
-import newsreaderLatin400 from '@fontsource/newsreader/files/newsreader-latin-400-normal.woff2?url';
-import newsreaderLatinExt400 from '@fontsource/newsreader/files/newsreader-latin-ext-400-normal.woff2?url';
 import '../styles/global.css';
 import '../styles/shell.css';
 
+import { ClientRouter } from 'astro:transitions';
 import LangSwitch from '../components/LangSwitch.astro';
 import Footer from '../components/shell/Footer.astro';
+import Player from '../components/shell/Player.astro';
+import Strip from '../components/shell/Strip.astro';
 import { SITE_DESCRIPTION, TAB_TITLE } from '../config/site';
 import { LANG_STORAGE_KEY, LANGS, ui, type Lang } from '../i18n/ui';
 import { absoluteUrl, localePath, withBase } from '../lib/paths';
@@ -35,17 +40,21 @@ interface Props {
   path?: string;
   /** Czech root page only: go to /en/ if the visitor chose English before. */
   redirectSavedLang?: boolean;
-  /** Page kind: work pages are white. */
-  kind?: 'landing' | 'work' | 'other';
+  /**
+   * `app`: the root page with the views, strip and player (the player keeps playing across the
+   * language switch: ClientRouter + transition:persist). `work`: a work page (white). `other`.
+   */
+  kind?: 'app' | 'work' | 'other';
 }
 
 const { lang, title = TAB_TITLE, path, redirectSavedLang = false, kind = 'other' } = Astro.props;
 const t = ui[lang];
 const enHome = localePath('en', '/');
+const app = kind === 'app';
 ---
 
 <!doctype html>
-<html lang={lang} data-page={kind}>
+<html lang={lang} data-page={kind} transition:animate="none">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -64,11 +73,7 @@ const enHome = localePath('en', '/');
       )
     }
     {/* Fonts of the first screen, loaded before first paint so the text does not reflow (layout shift). */}
-    {
-      [interLatin400, interLatinExt400, ...(kind === 'landing' ? [newsreaderLatin400, newsreaderLatinExt400] : [])].map(
-        (href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />,
-      )
-    }
+    {[interLatin400, interLatinExt400].map((href) => <link rel="preload" href={href} as="font" type="font/woff2" crossorigin />)}
     <title>{title}</title>
     <meta name="description" content={SITE_DESCRIPTION} />
     {
@@ -86,18 +91,26 @@ const enHome = localePath('en', '/');
     <link rel="icon" href={withBase('favicon.svg')} type="image/svg+xml" />
     <link rel="icon" href={withBase('favicon-64.png')} type="image/png" sizes="64x64" />
     <link rel="apple-touch-icon" href={withBase('apple-touch-icon.png')} />
+    {app && <ClientRouter />}
     <slot name="head" />
   </head>
   <body>
     <a class="skip-link" href="#main">{t.skip}</a>
-    <div class="frame">
-      <aside class="frame__side">
-        {path && <LangSwitch lang={lang} path={path} />}
-        <slot name="side" />
-      </aside>
-      <main id="main" class="frame__main" tabindex="-1">
+    {app && <Strip lang={lang} />}
+    {
+      app ? (
         <slot />
-      </main>
+      ) : (
+        <div class="frame">
+          <main id="main" class="frame__main" tabindex="-1">
+            <slot />
+          </main>
+        </div>
+      )
+    }
+    <div class="fixbar">
+      {app && <Player lang={lang} />}
+      {path && <LangSwitch lang={lang} path={path} />}
     </div>
     <Footer lang={lang} />
   </body>

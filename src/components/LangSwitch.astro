@@ -10,24 +10,22 @@ interface Props {
 const { lang, path } = Astro.props;
 ---
 
-<div class="side-switch">
-  <nav class="lang-switch" aria-label={ui[lang].language}>
-    {
-      LANGS.map((l) => (
-        <a
-          class="lang-switch__btn"
-          href={localePath(l, path)}
-          hreflang={l}
-          lang={l}
-          aria-current={l === lang ? 'page' : undefined}
-          data-lang-link={l}
-        >
-          {ui[l].langShort}<span class="visually-hidden"> {ui[l].langName}</span>
-        </a>
-      ))
-    }
-  </nav>
-</div>
+<nav class="seg langs" aria-label={ui[lang].language}>
+  {
+    LANGS.map((l) => (
+      <a
+        href={localePath(l, path)}
+        hreflang={l}
+        lang={l}
+        aria-current={l === lang ? 'page' : undefined}
+        data-lang-link={l}
+      >
+        {ui[l].langShort}
+        <span class="visually-hidden"> {ui[l].langName}</span>
+      </a>
+    ))
+  }
+</nav>
 
 <script>
   import '../scripts/lang-switch';

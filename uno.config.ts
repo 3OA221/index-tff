@@ -4,6 +4,8 @@ import { defineConfig, presetWind4 } from 'unocss';
 // also exposed as CSS variables in src/styles/global.css.
 export default defineConfig({
   presets: [presetWind4()],
+  // Class names of the shell that UnoCSS would otherwise read as utilities (`pl` = padding-left).
+  blocklist: ['pl', 'grid', 'visible', /^m\[/],
   theme: {
     colors: {
       ink: '#202020',

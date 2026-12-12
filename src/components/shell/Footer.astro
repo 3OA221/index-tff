@@ -10,38 +10,40 @@ const { lang } = Astro.props;
 const t = ui[lang];
 ---
 
-<footer class="footer" id="footer">
-  <div class="footer__inner">
-    <div class="footer__blocks">
-      <section class="footer__block" aria-labelledby="footer-contact">
-        <h2 class="footer__heading" id="footer-contact">{t.footerContact}</h2>
-        <p class="footer__text">{t.contactLines.map((l, i) => (i ? [<br />, l] : l))}</p>
-        <ul class="footer__links">
-          <li><a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a></li>
-          <li><a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a></li>
-        </ul>
-      </section>
-      <section class="footer__block" aria-labelledby="footer-university">
-        <h2 class="footer__heading" id="footer-university">{t.footerUniversity}</h2>
-        <p class="footer__text">{t.universityLines.map((l, i) => (i ? [<br />, l] : l))}</p>
-        <ul class="footer__links">
-          <li><a href={CONTACT.university} target="_blank" rel="noopener">fu.osu.cz</a></li>
-        </ul>
-      </section>
-      <section class="footer__block" aria-labelledby="footer-instructors">
-        <h2 class="footer__heading" id="footer-instructors">{t.footerInstructors}</h2>
-        <p class="footer__text">{INSTRUCTORS.map((l, i) => (i ? [<br />, l] : l))}</p>
-        <div class="footer__links"></div>
-      </section>
-      <section class="footer__block" aria-labelledby="footer-past">
-        <h2 class="footer__heading" id="footer-past">{t.footerPast}</h2>
-        <p class="footer__text">{t.pastText}</p>
-        <div class="footer__links"></div>
-      </section>
-    </div>
-    <div class="footer__bottom">
-      <p>{fmt(t.draftVersion, { version: SITE_VERSION, build: BUILD_ID })}</p>
-      <p>{t.initiative}</p>
-    </div>
+<footer class="foot" id="footer">
+  <div class="foot__cols">
+    <section class="fcol">
+      <div class="fblock">
+        <h2>{t.footerAbout}</h2>
+        {t.about.map((p) => <p class="about">{p}</p>)}
+      </div>
+    </section>
+    <section class="fcol">
+      <div class="fblock">
+        <h2>{t.footerContact}</h2>
+        <p>{t.contactLines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+        <a href={`mailto:${CONTACT.email}`}>{CONTACT.email}</a>
+        <a href={CONTACT.instagram} target="_blank" rel="noopener">Instagram</a>
+      </div>
+      <div class="fblock">
+        <h2>{t.footerUniversity}</h2>
+        <p>{t.universityLines.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+        <a href={CONTACT.university} target="_blank" rel="noopener">fu.osu.cz</a>
+      </div>
+    </section>
+    <section class="fcol">
+      <div class="fblock">
+        <h2>{t.footerInstructors}</h2>
+        <p>{INSTRUCTORS.map((l, i) => (<>{i > 0 && <br />}{l}</>))}</p>
+      </div>
+      <div class="fblock">
+        <h2>{t.footerPast}</h2>
+        <p>{t.pastText}</p>
+      </div>
+    </section>
+  </div>
+  <div class="foot__end">
+    <p>{fmt(t.draftVersion, { version: SITE_VERSION, build: BUILD_ID })}</p>
+    <p>{t.initiative}</p>
   </div>
 </footer>
