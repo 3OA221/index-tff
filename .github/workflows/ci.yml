@@ -18,3 +18,7 @@ jobs:
         uses: withastro/action@v6
         with:
           build-cmd: npm run check && npm run build
+      - name: Install the test browser
+        run: npx playwright install --with-deps chromium
+      - name: Run the tests (strip rule, landing weights, browser and accessibility tests)
+        run: npm run test

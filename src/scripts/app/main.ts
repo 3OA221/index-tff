@@ -28,6 +28,7 @@ interface Work {
   thumb: string;
   big: string;
   preview: string | null;
+  href: string;
 }
 interface AppData {
   works: Work[];
@@ -298,7 +299,7 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
     run.innerHTML = pool()
       .map((id) => {
         const w = work(id);
-        return `<span class="run__i"><button type="button" class="run__t" data-id="${id}">${esc(w.title)}</button><sup>${esc(names(w))}</sup></span>`;
+        return `<span class="run__i"><a class="run__t" href="${w.href}" data-astro-reload data-id="${id}">${esc(w.title)}</a><sup>${esc(names(w))}</sup></span>`;
       })
       .join('<span class="run__plus" aria-hidden="true">+</span>');
   }
@@ -311,7 +312,10 @@ function init(stage: HTMLElement, signal: AbortSignal): void {
   on(run, 'pointerleave', unhover);
   on(run, 'click', (e) => {
     const b = (e.target as Element).closest<HTMLElement>('[data-id]');
-    if (b) openWork(b.dataset.id!);
+    // A modified click opens the real /work/NN/ page (data-astro-reload keeps the router out of it).
+    if (!b || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    openWork(b.dataset.id!);
   });
 
   /* ---------- the words and their panels ---------- */

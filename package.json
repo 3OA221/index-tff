@@ -13,7 +13,8 @@
     "check:links": "node scripts/check-links.ts",
     "add-work": "node scripts/add-content.ts work",
     "add-track": "node scripts/add-content.ts track",
-    "add-book": "node scripts/add-content.ts book"
+    "add-book": "node scripts/add-content.ts book",
+    "test": "node scripts/test-landing.ts && node scripts/test-strips.ts && playwright test"
   },
   "dependencies": {
     "@astrojs/check": "0.9.12",
@@ -28,8 +29,11 @@
     "yaml": "2.9.1"
   },
   "devDependencies": {
+    "@axe-core/playwright": "4.14.1",
+    "@playwright/test": "1.63.0",
     "@types/node": "24.19.2",
     "mammoth": "1.13.1",
+    "playwright-core": "1.63.0",
     "unpdf": "3.0.0",
     "vite-plus": "1.7.0"
   },

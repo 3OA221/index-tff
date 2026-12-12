@@ -7,6 +7,7 @@ import { getImage } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
 import WorkArticle from '../work/WorkArticle.astro';
 import { CONTACT, studyLabel, ui, type Lang } from '../../i18n/ui';
+import { TAB_TITLE } from '../../config/site';
 import { THUMB_WIDTH } from '../../lib/media';
 import { localePath, workPath } from '../../lib/paths';
 import { getMediums, getProjects, type Project } from '../../lib/projects';
@@ -62,6 +63,7 @@ const works = await Promise.all(
     thumb: await thumb(p.cover),
     big: p.cover.src,
     preview: p.preview?.src ?? null,
+    href: localePath(lang, workPath(p.id)),
   })),
 );
 const data = {
@@ -119,6 +121,7 @@ const grid = (n: number) => {
 
 <Base lang={lang} path="/" kind="app" redirectSavedLang={lang === 'cs'}>
   <main class="stage" id="main" tabindex="-1" data-stage>
+    <h1 class="visually-hidden">{TAB_TITLE}</h1>
     <div class="top">
       <div class="seg" role="group" aria-label={t.views} data-views>
         {

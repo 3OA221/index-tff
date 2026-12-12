@@ -60,6 +60,8 @@ const app = kind === 'app';
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <script is:inline>
       document.documentElement.classList.add('js');
+      // The router copies the new page's <html> attributes on a language switch, which drops the class.
+      document.addEventListener('astro:after-swap', () => document.documentElement.classList.add('js'));
     </script>
     {
       redirectSavedLang && (

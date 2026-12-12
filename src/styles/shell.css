@@ -1153,6 +1153,9 @@ body[data-view='index'] .status {
   text-align: left;
   padding: 0 0.08em;
   margin: 0 -0.08em;
+  display: inline-block;
+  color: inherit;
+  text-decoration: none;
 }
 .run__t:hover,
 .run__t:focus-visible,
